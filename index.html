@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4b9d9">
+  <meta name="description" content="Interactive stellar spectroscopy: blackbody spectra, Doppler shifts, H-R diagrams and binary-star orbits.">
+  <title>Stellar Spectroscopy · Study Notes</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="desktop">
+
+    <nav class="desktop-icons" aria-label="Jump to an experiment">
+      <a class="desktop-icon" href="#spectrum">
+        <span class="desktop-art art-spectrum">▥</span>
+        <span>Spectrum</span>
+      </a>
+      <a class="desktop-icon" href="#doppler">
+        <span class="desktop-art art-doppler">↔</span>
+        <span>Doppler lab</span>
+      </a>
+      <a class="desktop-icon" href="#hr">
+        <span class="desktop-art art-stars">✦</span>
+        <span>Star diagram</span>
+      </a>
+      <a class="desktop-icon" href="#binary">
+        <span class="desktop-art art-orbit">◎</span>
+        <span>Binary stars</span>
+      </a>
+      <a class="desktop-icon" href="#quiz">
+        <span class="desktop-art art-quiz">?</span>
+        <span>Quick check</span>
+      </a>
+    </nav>
+
+    <div class="desktop-note note-sticky">
+      <span class="note-tape"></span>
+      <small>STUDY NOTE</small>
+      <strong>Look at the axes!</strong>
+      <span>Especially on the H–R diagram. Temperature runs backwards.</span>
+      <span class="note-doodle">♡</span>
+    </div>
+
+    <div class="desktop-note note-mini">
+      <span class="mini-bow">୨୧</span>
+      <strong>λ · z · v</strong>
+      <small>wavelength / redshift / velocity</small>
+    </div>
+
+    <main class="browser-window">
+      <header class="window-titlebar">
+        <div class="window-title">
+          <span class="app-gem">✦</span>
+          <span>Stellar Spectroscopy — interactive study</span>
+        </div>
+        <div class="window-controls" aria-hidden="true">
+          <span>_</span><span>□</span><span class="close-control">×</span>
+        </div>
+      </header>
+
+      <nav class="browser-menu" aria-label="Page navigation">
+        <a href="#overview">Overview</a>
+        <a href="#spectrum">Spectra</a>
+        <a href="#doppler">Doppler effect</a>
+        <a href="#hr">H–R diagram</a>
+        <a href="#binary">Binary stars</a>
+        <a href="#measurement">Measurements</a>
+      </nav>
+
+      <div class="browser-toolbar">
+        <span class="toolbar-icon" aria-hidden="true">←</span>
+        <span class="toolbar-icon" aria-hidden="true">→</span>
+        <span class="toolbar-icon" aria-hidden="true">↻</span>
+        <span class="toolbar-icon" aria-hidden="true">⌂</span>
+        <div class="address-bar"><span>✿</span> Stellar Spectroscopy / Study Notes</div>
+        <span class="toolbar-go">GO</span>
+      </div>
+
+      <div class="browser-content">
+
+        <section class="hero" id="overview">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-heart">♥</span> ASTRONOMY STUDY NOTES · STELLAR LIGHT</div>
+            <h1>Stellar<br><em>Spectroscopy</em></h1>
+            <p class="hero-subtitle">What can we learn from the light of a star?</p>
+            <p>
+              A star's light carries clues about its temperature, atmosphere,
+              chemical composition and motion. A spectrum lets us separate those
+              clues and measure them.
+            </p>
+            <a class="xp-button hero-button" href="#spectrum">Start exploring <span>♡</span></a>
+          </div>
+
+          <div class="hero-illustration" aria-label="Star and a rainbow spectrum illustration">
+            <div class="hero-orbit orbit-one"></div>
+            <div class="hero-orbit orbit-two"></div>
+            <div class="hero-star">✦</div>
+            <span class="hero-label hero-label-top">STELLAR LIGHT</span>
+            <span class="hero-label hero-label-side">λ →</span>
+            <div class="rainbow-bar">
+              <i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <span class="hero-caption">CONTINUOUS SPECTRUM</span>
+            <span class="floating-heart">♡</span>
+            <span class="floating-sparkle">✧</span>
+          </div>
+
+          <div class="hero-foot">
+            <span><i class="tiny-green"></i> Interactive models</span>
+            <span>VISIBLE LIGHT · APPROX. 380–700 nm</span>
+            <span>BEST EXPLORED WITH THE SLIDERS</span>
+          </div>
+        </section>
+
+        <section class="intro-grid">
+          <article class="content-window">
+            <div class="content-titlebar blue-bar">
+              <span>✿ &nbsp; The basic idea</span><span class="window-dots">● ● ●</span>
+            </div>
+            <div class="window-padding">
+              <h2>Starlight is measurable.</h2>
+              <p>
+                A spectrograph separates incoming light by wavelength. The result
+                is a spectrum: a record of how much light arrives at each
+                wavelength. The broad shape of the spectrum gives information
+                about temperature, while individual spectral lines can reveal
+                elements and ions in the star's atmosphere.
+              </p>
+              <p>
+                If a known spectral line appears at a different wavelength from
+                its laboratory reference, the shift can tell us about motion
+                along our line of sight.
+              </p>
+              <div class="formula-card">
+                <small>REDSHIFT PARAMETER</small>
+                <strong>z = (λ<sub>obs</sub> − λ<sub>rest</sub>) / λ<sub>rest</sub></strong>
+                <span>Positive z means the observed wavelength is longer.</span>
+              </div>
+            </div>
+          </article>
+
+          <aside class="content-window facts-window">
+            <div class="content-titlebar pink-bar">
+              <span>♡ &nbsp; Reference values</span><span class="window-dots">● ● ●</span>
+            </div>
+            <div class="fact-stack">
+              <div class="fact-row"><b class="fact-icon cyan">c</b><div><small>SPEED OF LIGHT</small><strong>299,792.458 km/s</strong></div></div>
+              <div class="fact-row"><b class="fact-icon lilac">λ</b><div><small>VISIBLE LIGHT</small><strong>Approx. 380–700 nm</strong></div></div>
+              <div class="fact-row"><b class="fact-icon yellow">H</b><div><small>LINE IDENTIFICATION</small><strong>Atomic transitions</strong></div></div>
+              <div class="fact-row"><b class="fact-icon green">↔</b><div><small>RADIAL MOTION</small><strong>Doppler shift</strong></div></div>
+            </div>
+            <p class="fact-note">Radial velocity is only the component of motion toward or away from the observer.</p>
+          </aside>
+        </section>
+
+        <div class="section-banner" id="spectrum">
+          <span class="section-number">01</span>
+          <div><small>EXPERIMENT ONE</small><h2>Inside a stellar spectrum</h2><p>Temperature, thermal radiation and absorption lines.</p></div>
+          <span class="banner-doodle">✧ ♡ ✧</span>
+        </div>
+
+        <section class="experiment-grid">
+          <article class="content-window">
+            <div class="content-titlebar blue-bar">
+              <span>▥ &nbsp; Stellar spectrum viewer</span><span class="window-tag">LIVE MODEL</span>
+            </div>
+            <div class="window-padding">
+              <div class="chart-legend">
+                <span><i class="legend-line cyan-line"></i> CONTINUUM</span>
+                <span><i class="legend-line pink-line"></i> ABSORPTION</span>
+                <span><i class="legend-line gold-line"></i> REST POSITION</span>
+              </div>
+              <canvas id="spectrumCanvas" class="chart spectrum-chart" aria-label="Interactive stellar spectrum"></canvas>
+              <div class="axis-caption"><span>BLUE / SHORT λ</span><span>WAVELENGTH (nm)</span><span>RED / LONG λ</span></div>
+              <div class="readout-grid">
+                <div><small>FEATURE</small><strong id="selectedLineName">H-alpha</strong></div>
+                <div><small>REST λ</small><strong id="restLineValue">656.281 nm</strong></div>
+                <div><small>OBSERVED λ</small><strong id="observedWavelength">656.281 nm</strong></div>
+                <div><small>REDSHIFT z</small><strong id="redshiftValue">0.000000</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="content-window">
+            <div class="content-titlebar pink-bar">
+              <span>⚙ &nbsp; Change the star</span><span class="window-tag">CONTROLS</span>
+            </div>
+            <div class="window-padding">
+              <div class="control-block">
+                <div class="control-heading"><label for="temperatureSlider">EFFECTIVE TEMPERATURE</label><output id="temperatureOutput">5,800 K</output></div>
+                <input id="temperatureSlider" type="range" min="3000" max="12000" step="50" value="5800">
+                <div class="range-ends"><span>3,000 K</span><span>12,000 K</span></div>
+                <div class="result-tile">
+                  <small>SPECTRAL CLASS</small>
+                  <div><strong id="spectralClass">G</strong><span id="temperatureDescription">Yellow-white star</span></div>
+                  <span class="secondary-result" id="wienPeak">Wien peak ≈ 500 nm</span>
+                </div>
+              </div>
+
+              <div class="control-block">
+                <div class="control-heading"><label for="velocitySlider">RADIAL VELOCITY</label><output id="velocityOutput">0 km/s</output></div>
+                <input id="velocitySlider" type="range" min="-75000" max="75000" step="100" value="0">
+                <div class="range-ends"><span>APPROACHING</span><span>RECEDING</span></div>
+                <div class="result-tile velocity-tile">
+                  <strong id="directionValue">NO RADIAL MOTION</strong>
+                  <span id="shiftValue">No wavelength shift</span>
+                </div>
+              </div>
+
+              <div class="control-block">
+                <div class="control-heading"><label for="lineSelect">FEATURE TO TRACK</label><span class="mini-label">AIR λ</span></div>
+                <select id="lineSelect">
+                  <option value="Hα">Hydrogen H-alpha · 656.281 nm</option>
+                  <option value="Hβ">Hydrogen H-beta · 486.135 nm</option>
+                  <option value="Hγ">Hydrogen H-gamma · 434.047 nm</option>
+                  <option value="Hδ">Hydrogen H-delta · 410.174 nm</option>
+                  <option value="Na D2">Sodium D2 · 588.995 nm</option>
+                  <option value="Na D1">Sodium D1 · 589.592 nm</option>
+                  <option value="Ca K">Calcium II K · 393.366 nm</option>
+                  <option value="Ca H">Calcium II H · 396.847 nm</option>
+                  <option value="He I">Helium I · 447.148 nm</option>
+                  <option value="He II">Helium II · 468.571 nm</option>
+                </select>
+              </div>
+
+              <div class="control-block">
+                <div class="control-heading"><label for="lineFamily">SHOW LINE FAMILY</label></div>
+                <select id="lineFamily">
+                  <option value="all">All listed features</option>
+                  <option value="hydrogen">Hydrogen</option>
+                  <option value="sodium">Sodium</option>
+                  <option value="calcium">Calcium</option>
+                  <option value="helium">Helium</option>
+                </select>
+              </div>
+              <button class="xp-button full-button" id="resetSpectrum" type="button">↺ Reset spectrum</button>
+            </div>
+          </aside>
+        </section>
+
+        <section class="diagram-grid">
+          <article class="content-window">
+            <div class="content-titlebar purple-bar"><span>✎ &nbsp; How a spectrum is formed</span></div>
+            <div class="window-padding">
+              <svg class="science-svg" viewBox="0 0 640 210" role="img" aria-label="Diagram showing light from a hot stellar interior passing through a cooler atmosphere, then entering a spectrograph and producing absorption lines.">
+                <defs>
+                  <linearGradient id="starGrad" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0" stop-color="#fff4bc"/><stop offset=".5" stop-color="#ffbd7d"/><stop offset="1" stop-color="#e77eaa"/>
+                  </linearGradient>
+                  <linearGradient id="beamGrad"><stop stop-color="#f9c5da"/><stop offset=".5" stop-color="#b79be6"/><stop offset="1" stop-color="#72c8e3"/></linearGradient>
+                </defs>
+                <rect x="5" y="5" width="630" height="200" rx="10" fill="#f7f4ff" stroke="#d7cbe9"/>
+                <circle cx="80" cy="101" r="46" fill="none" stroke="#e7a7c8" stroke-width="8" opacity=".7"/>
+                <circle cx="80" cy="101" r="32" fill="url(#starGrad)"/>
+                <path d="M80 60 L85 90 L111 101 L85 111 L80 142 L75 111 L49 101 L75 90Z" fill="#fff4cf" opacity=".9"/>
+                <text x="80" y="170" text-anchor="middle" fill="#765d8d" font-size="12">HOT STAR</text>
+                <path d="M130 101 H250" stroke="url(#beamGrad)" stroke-width="10" stroke-linecap="round"/>
+                <path d="M155 88 V114 M177 88 V114 M199 88 V114" stroke="#9a5b9d" stroke-width="4"/>
+                <text x="190" y="55" text-anchor="middle" fill="#765d8d" font-size="11">COOLER GAS</text>
+                <path d="M250 101 L319 65 L319 137Z" fill="#d7edfa" stroke="#76a8cb" stroke-width="2"/>
+                <path d="M319 101 H390" stroke="#d6a7da" stroke-width="3"/>
+                <path d="M390 101 L480 101" stroke="#8bc7d5" stroke-width="3"/>
+                <rect x="480" y="45" width="125" height="112" rx="5" fill="#e5edf6" stroke="#9eafc6" stroke-width="2"/>
+                <rect x="493" y="59" width="99" height="83" rx="3" fill="#17223c"/>
+                <path d="M498 122 C520 85 538 75 551 79 S575 111 587 118" stroke="#83d5db" stroke-width="2" fill="none"/>
+                <path d="M530 68 V133 M550 67 V133 M578 68 V133" stroke="#f59ac6" stroke-width="3"/>
+                <text x="80" y="190" text-anchor="middle" fill="#8b7aa4" font-size="9">LIGHT SOURCE</text>
+                <text x="284" y="162" text-anchor="middle" fill="#8b7aa4" font-size="9">SPECTROGRAPH</text>
+                <text x="543" y="174" text-anchor="middle" fill="#8b7aa4" font-size="9">MEASURED SPECTRUM</text>
+                <text x="410" y="83" text-anchor="middle" fill="#9c6ca0" font-size="9">DISPERSED LIGHT</text>
+              </svg>
+              <p class="diagram-caption">
+                A simplified schematic: a hot photosphere produces a continuum,
+                while cooler gas above it can remove photons at particular
+                wavelengths. A spectrograph separates the remaining light.
+              </p>
+            </div>
+          </article>
+
+          <article class="content-window">
+            <div class="content-titlebar pink-bar"><span>☼ &nbsp; Blackbody radiation</span></div>
+            <div class="window-padding">
+              <div class="chart-legend">
+                <span><i class="legend-line cyan-line"></i> SELECTED TEMPERATURE</span>
+                <span><i class="legend-line pink-line"></i> COMPARISON CURVES</span>
+              </div>
+              <canvas id="blackbodyCanvas" class="chart small-chart" aria-label="Blackbody radiation curves for different temperatures"></canvas>
+              <div class="readout-grid two-readouts">
+                <div><small>WIEN PEAK</small><strong id="blackbodyPeak">500 nm</strong></div>
+                <div><small>SELECTED TEMP.</small><strong id="blackbodyTemp">5,800 K</strong></div>
+              </div>
+              <p class="diagram-caption">
+                Hotter blackbodies peak at shorter wavelengths. The curves are
+                normalised to make their shapes comparable; they do not show
+                absolute emitted power.
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <section class="content-window">
+          <div class="content-titlebar yellow-bar"><span>▤ &nbsp; Selected spectral lines</span><span class="window-tag">APPROXIMATE AIR WAVELENGTHS</span></div>
+          <div class="window-padding table-scroll">
+            <table class="line-table">
+              <thead><tr><th>SPECIES</th><th>FEATURE</th><th>WAVELENGTH (nm)</th><th>REGION</th></tr></thead>
+              <tbody>
+                <tr><td>H I</td><td>Hδ</td><td>410.174</td><td>Violet</td></tr>
+                <tr><td>H I</td><td>Hγ</td><td>434.047</td><td>Blue</td></tr>
+                <tr><td>H I</td><td>Hβ</td><td>486.135</td><td>Blue-green</td></tr>
+                <tr><td>He I</td><td>He I</td><td>447.148</td><td>Blue</td></tr>
+                <tr><td>He II</td><td>He II</td><td>468.571</td><td>Blue</td></tr>
+                <tr><td>Na I</td><td>D2</td><td>588.995</td><td>Yellow</td></tr>
+                <tr><td>Na I</td><td>D1</td><td>589.592</td><td>Yellow</td></tr>
+                <tr><td>H I</td><td>Hα</td><td>656.281</td><td>Red</td></tr>
+                <tr><td>Ca II</td><td>K</td><td>393.366</td><td>Violet</td></tr>
+                <tr><td>Ca II</td><td>H</td><td>396.847</td><td>Violet</td></tr>
+              </tbody>
+            </table>
+            <p class="fine-print">Air and vacuum wavelengths are not identical. Precision comparisons must use the same wavelength convention for the laboratory reference and observation.</p>
+          </div>
+        </section>
+
+        <div class="section-banner" id="doppler">
+          <span class="section-number">02</span>
+          <div><small>EXPERIMENT TWO</small><h2>The Doppler effect</h2><p>See why a moving source changes the spacing of its wavefronts.</p></div>
+          <span class="banner-doodle">↝ ♡ ↜</span>
+        </div>
+
+        <section class="experiment-grid">
+          <article class="content-window">
+            <div class="content-titlebar blue-bar"><span>〰 &nbsp; Moving-source visualisation</span><span class="window-tag">ANIMATED</span></div>
+            <div class="window-padding">
+              <canvas id="waveCanvas" class="chart wave-chart" aria-label="Animated wavefronts emitted by a moving source"></canvas>
+              <div class="wave-observer-row">
+                <span>OBSERVER</span>
+                <span id="waveDirection">SOURCE AT REST</span>
+                <span>WAVEFRONTS</span>
+              </div>
+              <div class="wave-result">
+                <div><small>RADIAL VELOCITY</small><strong id="waveVelocityOutput">0.00 c</strong></div>
+                <div><small>WAVELENGTH RATIO</small><strong id="waveRatioOutput">1.000</strong></div>
+                <div><small>SHIFT</small><strong id="waveShiftOutput">No shift</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="content-window">
+            <div class="content-titlebar pink-bar"><span>♡ &nbsp; Move the source</span></div>
+            <div class="window-padding">
+              <div class="control-block">
+                <div class="control-heading"><label for="waveVelocitySlider">SOURCE VELOCITY</label><output id="waveVelocityLabel">0.00 c</output></div>
+                <input id="waveVelocitySlider" type="range" min="-0.2" max="0.2" step="0.005" value="0">
+                <div class="range-ends"><span>APPROACHING</span><span>RECEDING</span></div>
+              </div>
+              <div class="button-row">
+                <button class="xp-button action-button" id="waveRunButton" type="button">▶ Play waves</button>
+                <button class="xp-button" id="waveResetButton" type="button">Reset</button>
+              </div>
+              <div class="explanation-callout">
+                <strong>What to notice</strong>
+                <p>
+                  The source emits successive wavefronts. When it moves away
+                  from the observer, each new wave is emitted farther away,
+                  increasing the spacing measured by that observer. Approaching
+                  motion decreases the spacing.
+                </p>
+              </div>
+              <p class="fine-print">The display is a one-dimensional radial-motion illustration. The spectrum lab above uses the relativistic Doppler formula.</p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="diagram-grid">
+          <article class="content-window">
+            <div class="content-titlebar purple-bar"><span>✎ &nbsp; The hydrogen Balmer series</span></div>
+            <div class="window-padding">
+              <canvas id="atomCanvas" class="chart atom-chart" aria-label="Hydrogen energy-level diagram showing Balmer transitions"></canvas>
+              <p class="diagram-caption">
+                Balmer lines are produced when an electron transitions from a
+                higher energy level down to n = 2. H-alpha is the 3 → 2
+                transition; H-beta is 4 → 2. Select a hydrogen line in the
+                spectrum lab to highlight its transition.
+              </p>
+            </div>
+          </article>
+          <article class="content-window">
+            <div class="content-titlebar yellow-bar"><span>✿ &nbsp; Two directions, two shifts</span></div>
+            <div class="window-padding">
+              <div class="shift-comparison">
+                <div class="shift-card blue-shift">
+                  <div class="shift-mini-spectrum"><i></i><i></i><i></i><i></i><i></i></div>
+                  <strong>BLUESHIFT</strong>
+                  <span>Shorter observed wavelength</span>
+                  <span>Source approaching</span>
+                </div>
+                <div class="shift-card red-shift">
+                  <div class="shift-mini-spectrum"><i></i><i></i><i></i><i></i><i></i></div>
+                  <strong>REDSHIFT</strong>
+                  <span>Longer observed wavelength</span>
+                  <span>Source receding</span>
+                </div>
+              </div>
+              <p>
+                These terms describe how a spectral feature moves relative
+                to its rest wavelength. They do not mean that a star must
+                visibly look blue or red to the eye.
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <div class="section-banner" id="hr">
+          <span class="section-number">03</span>
+          <div><small>EXPERIMENT THREE</small><h2>The Hertzsprung–Russell diagram</h2><p>Click a star. Compare temperature, luminosity and stellar type.</p></div>
+          <span class="banner-doodle">O B A F G K M</span>
+        </div>
+
+        <section class="experiment-grid">
+          <article class="content-window">
+            <div class="content-titlebar blue-bar"><span>✦ &nbsp; H–R diagram</span><span class="window-tag">SELECT A POINT</span></div>
+            <div class="window-padding">
+              <div class="chart-legend">
+                <span><i class="dot-legend blue-dot"></i> HOT STARS</span>
+                <span><i class="dot-legend yellow-dot"></i> MAIN SEQUENCE</span>
+                <span><i class="dot-legend red-dot"></i> GIANTS</span>
+                <span><i class="dot-legend white-dot"></i> WHITE DWARFS</span>
+              </div>
+              <canvas id="hrCanvas" class="chart hr-chart" aria-label="Interactive Hertzsprung-Russell diagram"></canvas>
+              <div class="axis-caption"><span>HOTTER ←</span><span>TEMPERATURE (K)</span><span>→ COOLER</span></div>
+              <label class="checkbox-label"><input id="radiusGuides" type="checkbox" checked> Show constant-radius guide lines</label>
+            </div>
+          </article>
+
+          <aside class="content-window">
+            <div class="content-titlebar pink-bar"><span>☼ &nbsp; Selected star</span></div>
+            <div class="window-padding">
+              <div class="star-detail-top">
+                <div class="star-glyph" id="starGlyph">✦</div>
+                <div><small>OBJECT</small><h3 id="hrStarName">The Sun</h3><span id="hrStarClass" class="class-tag">G2 V · MAIN SEQUENCE</span></div>
+              </div>
+              <div class="star-stats">
+                <div><small>TEMPERATURE</small><strong id="hrStarTemp">5,772 K</strong></div>
+                <div><small>LUMINOSITY</small><strong id="hrStarLum">1.00 L☉</strong></div>
+                <div><small>TYPE</small><strong id="hrStarType">G-type</strong></div>
+                <div><small>REGION</small><strong id="hrStarRegion">Main sequence</strong></div>
+              </div>
+              <p id="hrStarDescription" class="star-description">The Sun is a G-type main-sequence star. Its energy is produced primarily by hydrogen fusion in its core.</p>
+              <div class="inspector-hint">Tap a plotted point to inspect a different star.</div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="content-window spectral-sequence-window">
+          <div class="content-titlebar yellow-bar"><span>✿ &nbsp; Spectral classification</span><span class="window-tag">CHOOSE A CLASS</span></div>
+          <div class="window-padding">
+            <div class="class-buttons" id="classButtons">
+              <button class="class-button type-o" data-class="O" type="button"><strong>O</strong><small>HOTTEST</small></button>
+              <button class="class-button type-b" data-class="B" type="button"><strong>B</strong><small>BLUE</small></button>
+              <button class="class-button type-a" data-class="A" type="button"><strong>A</strong><small>WHITE</small></button>
+              <button class="class-button type-f" data-class="F" type="button"><strong>F</strong><small>YELLOW-WHITE</small></button>
+              <button class="class-button type-g selected" data-class="G" type="button"><strong>G</strong><small>YELLOW</small></button>
+              <button class="class-button type-k" data-class="K" type="button"><strong>K</strong><small>ORANGE</small></button>
+              <button class="class-button type-m" data-class="M" type="button"><strong>M</strong><small>COOLEST</small></button>
+            </div>
+            <div class="class-info" id="classInfo" aria-live="polite">
+              <strong>G-type stars</strong>
+              <span>Approx. 5,200–6,000 K. The Sun is a G2 V main-sequence star.</span>
+            </div>
+            <p class="diagram-caption">The sequence orders stars mainly by their spectral properties and temperature. The subclasses 0–9 provide finer divisions within each letter class.</p>
+          </div>
+        </section>
+
+        <section class="explanation-grid">
+          <article class="content-window">
+            <div class="content-titlebar purple-bar"><span>✎ &nbsp; Reading the H–R diagram</span></div>
+            <div class="window-padding">
+              <p>
+                The horizontal axis shows effective temperature and runs from
+                hot on the left to cool on the right. The vertical axis shows
+                luminosity, commonly measured in solar units. Both axes are
+                logarithmic.
+              </p>
+              <p>
+                Most stars lie along the main sequence. Giants and supergiants
+                are above it because they are very luminous for their
+                temperatures. White dwarfs are hot but faint because their
+                radii are small.
+              </p>
+              <div class="mini-formula">L = 4πR²σT<sup>4</sup></div>
+            </div>
+          </article>
+          <article class="content-window">
+            <div class="content-titlebar green-bar"><span>♡ &nbsp; Why radius matters</span></div>
+            <div class="window-padding">
+              <p>
+                Luminosity depends on both surface area and temperature.
+                Two stars with the same effective temperature can have
+                very different luminosities if their radii differ.
+              </p>
+              <p>
+                This is why a red giant can be cool at the surface but
+                extremely luminous: its emitting surface is enormous
+                compared with that of a main-sequence star.
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <div class="section-banner" id="binary">
+          <span class="section-number">04</span>
+          <div><small>EXPERIMENT FOUR</small><h2>Binary-star orbits</h2><p>Change the masses and orbit. Watch both stars move around their barycentre.</p></div>
+          <span class="banner-doodle">M₁ ↔ M₂</span>
+        </div>
+
+        <section class="experiment-grid binary-grid">
+          <article class="content-window">
+            <div class="content-titlebar blue-bar"><span>◎ &nbsp; Orbit and radial velocity</span><span class="window-tag">ANIMATED MODEL</span></div>
+            <div class="window-padding">
+              <canvas id="binaryCanvas" class="chart binary-chart" aria-label="Animated binary star orbit and radial velocity curves"></canvas>
+              <div class="chart-legend">
+                <span><i class="dot-legend star-one-dot"></i> STAR 1</span>
+                <span><i class="dot-legend star-two-dot"></i> STAR 2</span>
+                <span><i class="legend-line cyan-line"></i> STAR 1 RV</span>
+                <span><i class="legend-line pink-line"></i> STAR 2 RV</span>
+              </div>
+              <div class="readout-grid">
+                <div><small>PERIOD</small><strong id="periodValue">0.263 years</strong></div>
+                <div><small>STAR 1 RV</small><strong id="star1Velocity">0.0 km/s</strong></div>
+                <div><small>STAR 2 RV</small><strong id="star2Velocity">0.0 km/s</strong></div>
+                <div><small>SEPARATION</small><strong id="separationValue">0.50 AU</strong></div>
+              </div>
+              <div class="button-row orbit-buttons">
+                <button class="xp-button action-button" id="animateBinary" type="button">▶ Run orbit</button>
+                <button class="xp-button" id="resetBinary" type="button">Reset</button>
+                <button class="xp-button preset-button" id="eclipsePreset" type="button">Load close binary example</button>
+              </div>
+            </div>
+          </article>
+
+          <aside class="content-window">
+            <div class="content-titlebar pink-bar"><span>⚙ &nbsp; Orbital parameters</span></div>
+            <div class="window-padding">
+              <div class="control-block">
+                <div class="control-heading"><label for="mass1Slider">STAR 1 MASS</label><output id="mass1Output">1.00 M☉</output></div>
+                <input id="mass1Slider" type="range" min="0.2" max="5" step="0.05" value="1">
+              </div>
+              <div class="control-block">
+                <div class="control-heading"><label for="mass2Slider">STAR 2 MASS</label><output id="mass2Output">0.80 M☉</output></div>
+                <input id="mass2Slider" type="range" min="0.2" max="5" step="0.05" value="0.8">
+              </div>
+              <div class="control-block">
+                <div class="control-heading"><label for="separationSlider">SEMI-MAJOR AXIS</label><output id="separationOutput">0.50 AU</output></div>
+                <input id="separationSlider" type="range" min="0.01" max="3" step="0.01" value="0.5">
+              </div>
+              <div class="control-block">
+                <div class="control-heading"><label for="eccentricitySlider">ECCENTRICITY</label><output id="eccentricityOutput">0.00</output></div>
+                <input id="eccentricitySlider" type="range" min="0" max="0.8" step="0.01" value="0">
+                <div class="range-ends"><span>CIRCULAR</span><span>MORE ELONGATED</span></div>
+              </div>
+              <div class="control-block">
+                <div class="control-heading"><label for="inclinationSlider">INCLINATION</label><output id="inclinationOutput">90°</output></div>
+                <input id="inclinationSlider" type="range" min="0" max="90" step="1" value="90">
+                <div class="range-ends"><span>FACE-ON</span><span>EDGE-ON</span></div>
+              </div>
+              <div class="control-block">
+                <div class="control-heading"><label for="phaseSlider">MEAN ANOMALY</label><output id="phaseOutput">0°</output></div>
+                <input id="phaseSlider" type="range" min="0" max="360" step="1" value="0">
+              </div>
+              <div class="physics-note">
+                <strong>KEPLER'S THIRD LAW</strong>
+                <div class="mini-formula">P² = a³ / (M₁ + M₂)</div>
+                <small>For P in years, a in AU and masses in solar masses. This form assumes a two-body system.</small>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="content-window eclipse-window">
+          <div class="content-titlebar purple-bar"><span>☼ &nbsp; Eclipsing binary and light curve</span><span class="window-tag">LINKED TO ORBIT ABOVE</span></div>
+          <div class="window-padding">
+            <canvas id="eclipseCanvas" class="chart eclipse-chart" aria-label="Binary star eclipse geometry and simulated light curve"></canvas>
+            <div class="eclipse-readouts">
+              <div><small>MINIMUM RELATIVE FLUX</small><strong id="eclipseMinimum">1.000</strong></div>
+              <div><small>ECLIPSE DEPTH</small><strong id="eclipseDepth">0.0%</strong></div>
+              <div><small>GEOMETRY</small><strong id="eclipseStatus">No eclipse at this setting</strong></div>
+            </div>
+            <p class="diagram-caption">
+              When one star passes in front of the other, the combined light
+              decreases. The dip depends on the stars' radii, brightnesses,
+              separation and viewing angle. Use the close-binary preset above
+              to make eclipses easier to see.
+            </p>
+          </div>
+        </section>
+
+        <section class="explanation-grid">
+          <article class="content-window">
+            <div class="content-titlebar yellow-bar"><span>✎ &nbsp; The barycentre</span></div>
+            <div class="window-padding">
+              <p>
+                Two stars orbit their shared centre of mass, called the
+                barycentre. The more massive star has the smaller orbit.
+                Their distances from the barycentre obey:
+              </p>
+              <div class="mini-formula">M₁r₁ = M₂r₂</div>
+              <p>
+                Their orbital velocities are also different. The less massive
+                star must travel around a larger orbit, so it generally has
+                the larger orbital speed.
+              </p>
+            </div>
+          </article>
+          <article class="content-window">
+            <div class="content-titlebar green-bar"><span>♡ &nbsp; What radial velocity reveals</span></div>
+            <div class="window-padding">
+              <p>
+                The radial-velocity method measures the component of orbital
+                motion directed toward or away from us. For an edge-on
+                circular orbit, the measured velocity amplitude is largest.
+                For a face-on orbit, the radial component approaches zero.
+              </p>
+              <p>
+                Combining the period and velocity amplitudes can constrain
+                the masses. Without an independently known inclination,
+                radial velocities generally give minimum-mass information.
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <div class="section-banner" id="measurement">
+          <span class="section-number">05</span>
+          <div><small>EXPERIMENT FIVE</small><h2>Measure the wavelength shift</h2><p>Use a laboratory line and an observed line to calculate radial velocity.</p></div>
+          <span class="banner-doodle">λobs / λrest</span>
+        </div>
+
+        <section class="experiment-grid">
+          <article class="content-window">
+            <div class="content-titlebar blue-bar"><span>⌕ &nbsp; Redshift calculator</span></div>
+            <div class="window-padding">
+              <div class="measurement-fields">
+                <div><label for="restWavelength">LABORATORY REST WAVELENGTH (nm)</label><input id="restWavelength" type="number" value="656.281" min="1" max="100000" step="0.001"></div>
+                <div><label for="measuredWavelength">OBSERVED WAVELENGTH (nm)</label><input id="measuredWavelength" type="number" value="656.281" min="1" max="100000" step="0.001"></div>
+              </div>
+              <button class="xp-button action-button calculate-button" id="calculateVelocity" type="button">Calculate radial velocity →</button>
+              <div id="calculationResult" class="calculation-result" aria-live="polite">
+                <small>INFERRED RADIAL VELOCITY</small>
+                <strong>Awaiting measurement</strong>
+                <span>Enter two wavelengths to calculate the shift.</span>
+              </div>
+              <div class="formula-card">
+                <small>RELATIVISTIC RADIAL DOPPLER RELATION</small>
+                <strong>β = (R² − 1) / (R² + 1), &nbsp; v = βc</strong>
+                <span>R = λ<sub>obs</sub> / λ<sub>rest</sub></span>
+              </div>
+            </div>
+          </article>
+
+          <aside class="content-window">
+            <div class="content-titlebar pink-bar"><span>♡ &nbsp; Try a measurement</span><span class="window-tag">SIMULATED DATA</span></div>
+            <div class="window-padding">
+              <p>Load one of these made-up training measurements into the calculator.</p>
+              <button class="case-button" type="button" data-velocity="42.5" data-line="Hα"><b>01</b><span><strong>Slight redshift</strong><small>H-alpha · receding source</small></span><i>↗</i></button>
+              <button class="case-button" type="button" data-velocity="-86.2" data-line="Hβ"><b>02</b><span><strong>Blueshift</strong><small>H-beta · approaching source</small></span><i>↙</i></button>
+              <button class="case-button" type="button" data-velocity="1250" data-line="Na D2"><b>03</b><span><strong>Higher radial speed</strong><small>Sodium D2 · receding source</small></span><i>↗</i></button>
+              <button class="case-button" type="button" data-velocity="-18500" data-line="Ca K"><b>04</b><span><strong>Strong blueshift</strong><small>Calcium K · approaching source</small></span><i>↙</i></button>
+              <p class="fine-print">These are simulated measurements, not observations of named stars.</p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="diagram-grid">
+          <article class="content-window">
+            <div class="content-titlebar purple-bar"><span>✎ &nbsp; More than just motion</span></div>
+            <div class="window-padding">
+              <h3>Not every redshift has the same cause.</h3>
+              <p>
+                For nearby stars, Doppler shift is usually the main motion-related
+                effect considered when measuring radial velocity. Gravitational
+                redshift can also affect spectral lines because light loses
+                energy climbing out of a gravitational potential.
+              </p>
+              <p>
+                On much larger scales, cosmological redshift is associated with
+                the expansion of the universe. It should not be treated as the
+                same physical situation as the ordinary radial Doppler shift
+                used in this stellar velocity calculator.
+              </p>
+            </div>
+          </article>
+          <article class="content-window">
+            <div class="content-titlebar yellow-bar"><span>▤ &nbsp; Sources of uncertainty</span></div>
+            <div class="window-padding">
+              <p>
+                Real spectral measurements are affected by detector noise,
+                instrumental resolution, line blending, stellar rotation,
+                turbulence and wavelength-calibration errors.
+              </p>
+              <p>
+                Astronomers often combine several spectral lines and report
+                an uncertainty on the measured radial velocity. A calculator
+                result should not be interpreted as more precise than the
+                original wavelength measurements.
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <div class="section-banner" id="quiz">
+          <span class="section-number">06</span>
+          <div><small>CHECK WHAT YOU LEARNED</small><h2>Quick knowledge check</h2><p>Four questions based on the experiments above.</p></div>
+          <span class="banner-doodle">♡ ? ♡</span>
+        </div>
+
+        <section class="quiz-grid">
+          <article class="content-window quiz-window">
+            <div class="content-titlebar pink-bar"><span>♡ &nbsp; Question 1</span></div>
+            <div class="window-padding">
+              <h3>A star's spectral lines are measured at longer wavelengths than their rest wavelengths. What does that indicate?</h3>
+              <div class="quiz-options" data-question="1">
+                <button type="button" data-answer="a">The star is approaching.</button>
+                <button type="button" data-answer="b">The star is receding along our line of sight.</button>
+                <button type="button" data-answer="c">The star must be hotter.</button>
+              </div>
+              <p class="quiz-feedback" id="feedback1" aria-live="polite"></p>
+            </div>
+          </article>
+
+          <article class="content-window quiz-window">
+            <div class="content-titlebar blue-bar"><span>♡ &nbsp; Question 2</span></div>
+            <div class="window-padding">
+              <h3>What happens to the peak wavelength of an ideal blackbody when its temperature increases?</h3>
+              <div class="quiz-options" data-question="2">
+                <button type="button" data-answer="a">It moves to shorter wavelengths.</button>
+                <button type="button" data-answer="b">It moves to longer wavelengths.</button>
+                <button type="button" data-answer="c">It never changes.</button>
+              </div>
+              <p class="quiz-feedback" id="feedback2" aria-live="polite"></p>
+            </div>
+          </article>
+
+          <article class="content-window quiz-window">
+            <div class="content-titlebar purple-bar"><span>♡ &nbsp; Question 3</span></div>
+            <div class="window-padding">
+              <h3>On an H–R diagram, where are the hottest stars plotted?</h3>
+              <div class="quiz-options" data-question="3">
+                <button type="button" data-answer="a">On the right.</button>
+                <button type="button" data-answer="b">In the middle only.</button>
+                <button type="button" data-answer="c">On the left.</button>
+              </div>
+              <p class="quiz-feedback" id="feedback3" aria-live="polite"></p>
+            </div>
+          </article>
+
+          <article class="content-window quiz-window">
+            <div class="content-titlebar yellow-bar"><span>♡ &nbsp; Question 4</span></div>
+            <div class="window-padding">
+              <h3>In a binary system, which star follows the larger orbit around the barycentre?</h3>
+              <div class="quiz-options" data-question="4">
+                <button type="button" data-answer="a">The more massive star.</button>
+                <button type="button" data-answer="b">The less massive star.</button>
+                <button type="button" data-answer="c">Both always follow equal-sized orbits.</button>
+              </div>
+              <p class="quiz-feedback" id="feedback4" aria-live="polite"></p>
+            </div>
+          </article>
+
+          <div class="quiz-score">
+            <span>YOUR SCORE</span>
+            <strong id="quizScore">0 / 4</strong>
+            <button class="xp-button" id="resetQuiz" type="button">Try again</button>
+          </div>
+        </section>
+
+        <section class="content-window field-window">
+          <div class="content-titlebar purple-bar"><span>✦ &nbsp; Synthetic star field</span><span class="window-tag">SELECT A STAR</span></div>
+          <div class="window-padding">
+            <div class="field-layout">
+              <canvas id="fieldCanvas" class="chart field-chart" aria-label="Synthetic star field with selectable objects"></canvas>
+              <aside class="field-readout">
+                <small>SELECTED FIELD OBJECT</small>
+                <strong id="fieldTargetName">FIELD-01</strong>
+                <div id="fieldCoordinates">RA 04h 18m · DEC +21° 08′</div>
+                <div id="fieldSpectrum">TYPE G · APPARENT MAGNITUDE 6.4</div>
+                <p>Click a plotted star to inspect its simulated catalogue entry. This field is synthetic, not a real sky chart.</p>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section class="references">
+          <h2>Further reading</h2>
+          <p>These are useful places to check the underlying astronomy and atomic data.</p>
+          <a href="https://www.nist.gov/pml/atomic-spectra-database" target="_blank" rel="noreferrer">NIST Atomic Spectra Database ↗</a>
+          <a href="https://openstax.org/books/astronomy/pages/18-4-the-h-r-diagram" target="_blank" rel="noreferrer">OpenStax Astronomy: The H–R Diagram ↗</a>
+          <a href="https://astro.unl.edu/naap/hr/hr_background3.html" target="_blank" rel="noreferrer">University of Nebraska–Lincoln: H–R Diagram ↗</a>
+        </section>
+
+        <footer class="page-footer">
+          <span class="footer-bow">୨୧</span>
+          <div><strong>Stellar Spectroscopy</strong><small>Interactive study notes · Educational models</small></div>
+          <a href="#overview">Back to top ↑</a>
+        </footer>
+      </div>
+    </main>
+
+    <div class="taskbar">
+      <a class="start-button" href="#overview"><span>✿</span> start</a>
+      <div class="taskbar-tab"><span>✦</span> Stellar Spectroscopy</div>
+      <div class="taskbar-clock">STUDY NOTES</div>
+    </div>
+  </div>
+</body>
+</html>
