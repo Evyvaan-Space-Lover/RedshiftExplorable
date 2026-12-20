@@ -4,22 +4,174 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4b9d9">
-  <meta name="description" content="Interactive stellar spectroscopy: blackbody spectra, Doppler shifts, H-R diagrams, binary-star orbits, real astronomical images and Python experiments.">
+  <meta name="description" content="Interactive stellar spectroscopy: blackbody spectra, Doppler shifts, H-R diagrams and binary-star orbits.">
   <title>Stellar Spectroscopy · Study Notes</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
+  <style>
+    .hero-star {
+      background: transparent;
+      filter: drop-shadow(0 0 13px rgba(255,255,255,.7));
+    }
+
+    .hero-star img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .star-glyph-photo {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+
+    .star-glyph-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .python-lab-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .python-install {
+      display: inline-block;
+      padding: 8px 11px;
+      color: #e8edf5;
+      background: #17223c;
+      border: 1px solid #53627c;
+      font: 11px var(--mono);
+      overflow-wrap: anywhere;
+    }
+
+    .python-examples {
+      display: grid;
+      gap: 10px;
+    }
+
+    .python-example {
+      border: 1px solid #d9d6e6;
+      background: #faf9ff;
+    }
+
+    .python-example summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      color: #6d648b;
+      cursor: pointer;
+      font: 11px var(--mono);
+      list-style-position: inside;
+    }
+
+    .python-example[open] summary {
+      border-bottom: 1px solid #ded9ea;
+    }
+
+    .python-example summary strong {
+      color: #6b7898;
+      font: bold 13px Georgia, serif;
+    }
+
+    .python-code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      color: #aebbd0;
+      background: #202b45;
+      font: 8px var(--mono);
+      letter-spacing: .6px;
+    }
+
+    .python-copy {
+      padding: 5px 9px;
+      color: #fff;
+      background: #b66d9c;
+      border: 1px solid #d99bc0;
+      cursor: pointer;
+      font: 9px var(--mono);
+    }
+
+    .python-copy:hover {
+      background: #98557f;
+    }
+
+    .python-copy:focus-visible,
+    .python-example summary:focus-visible {
+      outline: 2px solid #5b9bc0;
+      outline-offset: 3px;
+    }
+
+    .python-example pre {
+      max-width: 100%;
+      margin: 0;
+      padding: 13px;
+      overflow-x: auto;
+      color: #e0e8f3;
+      background: #17223c;
+      font: 11px/1.65 var(--mono);
+      tab-size: 4;
+    }
+
+    .python-example code {
+      font: inherit;
+      white-space: pre;
+    }
+
+    .python-note {
+      margin-top: 12px;
+      color: #858da0;
+      font: 9px/1.6 var(--mono);
+    }
+
+    @media (max-width: 600px) {
+      .python-example summary {
+        align-items: flex-start;
+      }
+
+      .python-example pre {
+        font-size: 10px;
+      }
+    }
+  </style>
 </head>
 <body>
   <div class="desktop">
 
     <nav class="desktop-icons" aria-label="Jump to an experiment">
-      <a class="desktop-icon" href="#spectrum"><span class="desktop-art art-spectrum">▥</span><span>Spectrum</span></a>
-      <a class="desktop-icon" href="#doppler"><span class="desktop-art art-doppler">↔</span><span>Doppler lab</span></a>
-      <a class="desktop-icon" href="#hr"><span class="desktop-art art-stars">✦</span><span>Star diagram</span></a>
-      <a class="desktop-icon" href="#binary"><span class="desktop-art art-orbit">◎</span><span>Binary stars</span></a>
-      <a class="desktop-icon" href="#image-archive"><span class="desktop-art art-photos">▧</span><span>Image archive</span></a>
-      <a class="desktop-icon" href="#python-lab"><span class="desktop-art art-python">Py</span><span>Python lab</span></a>
-      <a class="desktop-icon" href="#quiz"><span class="desktop-art art-quiz">?</span><span>Quick check</span></a>
+      <a class="desktop-icon" href="#spectrum">
+        <span class="desktop-art art-spectrum">▥</span>
+        <span>Spectrum</span>
+      </a>
+      <a class="desktop-icon" href="#doppler">
+        <span class="desktop-art art-doppler">↔</span>
+        <span>Doppler lab</span>
+      </a>
+      <a class="desktop-icon" href="#hr">
+        <span class="desktop-art art-stars">✦</span>
+        <span>Star diagram</span>
+      </a>
+      <a class="desktop-icon" href="#binary">
+        <span class="desktop-art art-orbit">◎</span>
+        <span>Binary stars</span>
+      </a>
+      <a class="desktop-icon" href="#quiz">
+        <span class="desktop-art art-quiz">?</span>
+        <span>Quick check</span>
+      </a>
     </nav>
 
     <div class="desktop-note note-sticky">
@@ -42,7 +194,9 @@
           <span class="app-gem">✦</span>
           <span>Stellar Spectroscopy — interactive study</span>
         </div>
-        <div class="window-controls" aria-hidden="true"><span>_</span><span>□</span><span class="close-control">×</span></div>
+        <div class="window-controls" aria-hidden="true">
+          <span>_</span><span>□</span><span class="close-control">×</span>
+        </div>
       </header>
 
       <nav class="browser-menu" aria-label="Page navigation">
@@ -52,8 +206,7 @@
         <a href="#hr">H–R diagram</a>
         <a href="#binary">Binary stars</a>
         <a href="#measurement">Measurements</a>
-        <a href="#image-archive">Photos</a>
-        <a href="#python-lab">Python</a>
+        <a href="#python-lab">Python lab</a>
       </nav>
 
       <div class="browser-toolbar">
@@ -80,23 +233,26 @@
             <a class="xp-button hero-button" href="#spectrum">Start exploring <span>♡</span></a>
           </div>
 
-          <div class="hero-illustration">
+          <div class="hero-illustration" aria-label="Image of the Sun and a rainbow spectrum">
             <div class="hero-orbit orbit-one"></div>
             <div class="hero-orbit orbit-two"></div>
-            <img class="hero-star-photo"
-              src="https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/1996/12/STScI-01EVTASFNAT35WSB0DW9XR49ZX.jpg?fit=clip&h=2000&w=2000"
-              alt="Hubble ultraviolet image of Betelgeuse showing its extended atmosphere and bright surface region"
-              loading="eager">
-            <span class="hero-label hero-label-top">BETELGEUSE · HUBBLE UV</span>
+            <div class="hero-star">
+              <img src="assets/1000010562.png" alt="The Sun in a processed solar image">
+            </div>
+            <span class="hero-label hero-label-top">THE SUN · SOLAR IMAGE</span>
             <span class="hero-label hero-label-side">λ →</span>
-            <div class="rainbow-bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="rainbow-bar">
+              <i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
             <span class="hero-caption">CONTINUOUS SPECTRUM</span>
             <span class="floating-heart">♡</span>
             <span class="floating-sparkle">✧</span>
           </div>
 
           <div class="hero-foot">
-            <span><i class="tiny-green"></i> Interactive models + real observations</span>
+            <span><i class="tiny-green"></i> Interactive models</span>
             <span>VISIBLE LIGHT · APPROX. 380–700 nm</span>
             <span>BEST EXPLORED WITH THE SLIDERS</span>
           </div>
@@ -104,7 +260,9 @@
 
         <section class="intro-grid">
           <article class="content-window">
-            <div class="content-titlebar blue-bar"><span>✿ &nbsp; The basic idea</span><span class="window-dots">● ● ●</span></div>
+            <div class="content-titlebar blue-bar">
+              <span>✿ &nbsp; The basic idea</span><span class="window-dots">● ● ●</span>
+            </div>
             <div class="window-padding">
               <h2>Starlight is measurable.</h2>
               <p>
@@ -128,7 +286,9 @@
           </article>
 
           <aside class="content-window facts-window">
-            <div class="content-titlebar pink-bar"><span>♡ &nbsp; Reference values</span><span class="window-dots">● ● ●</span></div>
+            <div class="content-titlebar pink-bar">
+              <span>♡ &nbsp; Reference values</span><span class="window-dots">● ● ●</span>
+            </div>
             <div class="fact-stack">
               <div class="fact-row"><b class="fact-icon cyan">c</b><div><small>SPEED OF LIGHT</small><strong>299,792.458 km/s</strong></div></div>
               <div class="fact-row"><b class="fact-icon lilac">λ</b><div><small>VISIBLE LIGHT</small><strong>Approx. 380–700 nm</strong></div></div>
@@ -230,7 +390,9 @@
             <div class="window-padding">
               <svg class="science-svg" viewBox="0 0 640 210" role="img" aria-label="Diagram showing light from a hot stellar interior passing through a cooler atmosphere, then entering a spectrograph and producing absorption lines.">
                 <defs>
-                  <linearGradient id="starGrad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff4bc"/><stop offset=".5" stop-color="#ffbd7d"/><stop offset="1" stop-color="#e77eaa"/></linearGradient>
+                  <linearGradient id="starGrad" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0" stop-color="#fff4bc"/><stop offset=".5" stop-color="#ffbd7d"/><stop offset="1" stop-color="#e77eaa"/>
+                  </linearGradient>
                   <linearGradient id="beamGrad"><stop stop-color="#f9c5da"/><stop offset=".5" stop-color="#b79be6"/><stop offset="1" stop-color="#72c8e3"/></linearGradient>
                 </defs>
                 <rect x="5" y="5" width="630" height="200" rx="10" fill="#f7f4ff" stroke="#d7cbe9"/>
@@ -315,7 +477,11 @@
             <div class="content-titlebar blue-bar"><span>〰 &nbsp; Moving-source visualisation</span><span class="window-tag">ANIMATED</span></div>
             <div class="window-padding">
               <canvas id="waveCanvas" class="chart wave-chart" aria-label="Animated wavefronts emitted by a moving source"></canvas>
-              <div class="wave-observer-row"><span>OBSERVER</span><span id="waveDirection">SOURCE AT REST</span><span>WAVEFRONTS</span></div>
+              <div class="wave-observer-row">
+                <span>OBSERVER</span>
+                <span id="waveDirection">SOURCE AT REST</span>
+                <span>WAVEFRONTS</span>
+              </div>
               <div class="wave-result">
                 <div><small>RADIAL VELOCITY</small><strong id="waveVelocityOutput">0.00 c</strong></div>
                 <div><small>WAVELENGTH RATIO</small><strong id="waveRatioOutput">1.000</strong></div>
@@ -369,14 +535,22 @@
               <div class="shift-comparison">
                 <div class="shift-card blue-shift">
                   <div class="shift-mini-spectrum"><i></i><i></i><i></i><i></i><i></i></div>
-                  <strong>BLUESHIFT</strong><span>Shorter observed wavelength</span><span>Source approaching</span>
+                  <strong>BLUESHIFT</strong>
+                  <span>Shorter observed wavelength</span>
+                  <span>Source approaching</span>
                 </div>
                 <div class="shift-card red-shift">
                   <div class="shift-mini-spectrum"><i></i><i></i><i></i><i></i><i></i></div>
-                  <strong>REDSHIFT</strong><span>Longer observed wavelength</span><span>Source receding</span>
+                  <strong>REDSHIFT</strong>
+                  <span>Longer observed wavelength</span>
+                  <span>Source receding</span>
                 </div>
               </div>
-              <p>These terms describe how a spectral feature moves relative to its rest wavelength. They do not mean that a star must visibly look blue or red to the eye.</p>
+              <p>
+                These terms describe how a spectral feature moves relative
+                to its rest wavelength. They do not mean that a star must
+                visibly look blue or red to the eye.
+              </p>
             </div>
           </article>
         </section>
@@ -407,10 +581,9 @@
             <div class="content-titlebar pink-bar"><span>☼ &nbsp; Selected star</span></div>
             <div class="window-padding">
               <div class="star-detail-top">
-                <img class="star-glyph star-photo-inspector" id="hrStarPhoto" src="https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/1996/12/STScI-01EVTASFNAT35WSB0DW9XR49ZX.jpg?fit=clip&h=2000&w=2000" alt="Hubble ultraviolet image of Betelgeuse">
+                <div class="star-glyph" id="starGlyph">✦</div>
                 <div><small>OBJECT</small><h3 id="hrStarName">The Sun</h3><span id="hrStarClass" class="class-tag">G2 V · MAIN SEQUENCE</span></div>
               </div>
-              <p class="photo-credit" id="hrPhotoCredit">Hubble ultraviolet observation of Betelgeuse · NASA / ESA. The image is an observation, not a rendered star icon.</p>
               <div class="star-stats">
                 <div><small>TEMPERATURE</small><strong id="hrStarTemp">5,772 K</strong></div>
                 <div><small>LUMINOSITY</small><strong id="hrStarLum">1.00 L☉</strong></div>
@@ -418,7 +591,7 @@
                 <div><small>REGION</small><strong id="hrStarRegion">Main sequence</strong></div>
               </div>
               <p id="hrStarDescription" class="star-description">The Sun is a G-type main-sequence star. Its energy is produced primarily by hydrogen fusion in its core.</p>
-              <div class="inspector-hint">Tap a plotted point to inspect a different star. Photos are shown only where a suitable observation is available.</div>
+              <div class="inspector-hint">Tap a plotted point to inspect a different star.</div>
             </div>
           </aside>
         </section>
@@ -447,16 +620,34 @@
           <article class="content-window">
             <div class="content-titlebar purple-bar"><span>✎ &nbsp; Reading the H–R diagram</span></div>
             <div class="window-padding">
-              <p>The horizontal axis shows effective temperature and runs from hot on the left to cool on the right. The vertical axis shows luminosity, commonly measured in solar units. Both axes are logarithmic.</p>
-              <p>Most stars lie along the main sequence. Giants and supergiants are above it because they are very luminous for their temperatures. White dwarfs are hot but faint because their radii are small.</p>
+              <p>
+                The horizontal axis shows effective temperature and runs from
+                hot on the left to cool on the right. The vertical axis shows
+                luminosity, commonly measured in solar units. Both axes are
+                logarithmic.
+              </p>
+              <p>
+                Most stars lie along the main sequence. Giants and supergiants
+                are above it because they are very luminous for their
+                temperatures. White dwarfs are hot but faint because their
+                radii are small.
+              </p>
               <div class="mini-formula">L = 4πR²σT<sup>4</sup></div>
             </div>
           </article>
           <article class="content-window">
             <div class="content-titlebar green-bar"><span>♡ &nbsp; Why radius matters</span></div>
             <div class="window-padding">
-              <p>Luminosity depends on both surface area and temperature. Two stars with the same effective temperature can have very different luminosities if their radii differ.</p>
-              <p>This is why a red giant can be cool at the surface but extremely luminous: its emitting surface is enormous compared with that of a main-sequence star.</p>
+              <p>
+                Luminosity depends on both surface area and temperature.
+                Two stars with the same effective temperature can have
+                very different luminosities if their radii differ.
+              </p>
+              <p>
+                This is why a red giant can be cool at the surface but
+                extremely luminous: its emitting surface is enormous
+                compared with that of a main-sequence star.
+              </p>
             </div>
           </article>
         </section>
@@ -495,12 +686,32 @@
           <aside class="content-window">
             <div class="content-titlebar pink-bar"><span>⚙ &nbsp; Orbital parameters</span></div>
             <div class="window-padding">
-              <div class="control-block"><div class="control-heading"><label for="mass1Slider">STAR 1 MASS</label><output id="mass1Output">1.00 M☉</output></div><input id="mass1Slider" type="range" min="0.2" max="5" step="0.05" value="1"></div>
-              <div class="control-block"><div class="control-heading"><label for="mass2Slider">STAR 2 MASS</label><output id="mass2Output">0.80 M☉</output></div><input id="mass2Slider" type="range" min="0.2" max="5" step="0.05" value="0.8"></div>
-              <div class="control-block"><div class="control-heading"><label for="separationSlider">SEMI-MAJOR AXIS</label><output id="separationOutput">0.50 AU</output></div><input id="separationSlider" type="range" min="0.01" max="3" step="0.01" value="0.5"></div>
-              <div class="control-block"><div class="control-heading"><label for="eccentricitySlider">ECCENTRICITY</label><output id="eccentricityOutput">0.00</output></div><input id="eccentricitySlider" type="range" min="0" max="0.8" step="0.01" value="0"><div class="range-ends"><span>CIRCULAR</span><span>MORE ELONGATED</span></div></div>
-              <div class="control-block"><div class="control-heading"><label for="inclinationSlider">INCLINATION</label><output id="inclinationOutput">90°</output></div><input id="inclinationSlider" type="range" min="0" max="90" step="1" value="90"><div class="range-ends"><span>FACE-ON</span><span>EDGE-ON</span></div></div>
-              <div class="control-block"><div class="control-heading"><label for="phaseSlider">MEAN ANOMALY</label><output id="phaseOutput">0°</output></div><input id="phaseSlider" type="range" min="0" max="360" step="1" value="0"></div>
+              <div class="control-block">
+                <div class="control-heading"><label for="mass1Slider">STAR 1 MASS</label><output id="mass1Output">1.00 M☉</output></div>
+                <input id="mass1Slider" type="range" min="0.2" max="5" step="0.05" value="1">
+              </div>
+              <div class="control-block">
+                <div class="control-heading"><label for="mass2Slider">STAR 2 MASS</label><output id="mass2Output">0.80 M☉</output></div>
+                <input id="mass2Slider" type="range" min="0.2" max="5" step="0.05" value="0.8">
+              </div>
+              <div class="control-block">
+                <div class="control-heading"><label for="separationSlider">SEMI-MAJOR AXIS</label><output id="separationOutput">0.50 AU</output></div>
+                <input id="separationSlider" type="range" min="0.01" max="3" step="0.01" value="0.5">
+              </div>
+              <div class="control-block">
+                <div class="control-heading"><label for="eccentricitySlider">ECCENTRICITY</label><output id="eccentricityOutput">0.00</output></div>
+                <input id="eccentricitySlider" type="range" min="0" max="0.8" step="0.01" value="0">
+                <div class="range-ends"><span>CIRCULAR</span><span>MORE ELONGATED</span></div>
+              </div>
+              <div class="control-block">
+                <div class="control-heading"><label for="inclinationSlider">INCLINATION</label><output id="inclinationOutput">90°</output></div>
+                <input id="inclinationSlider" type="range" min="0" max="90" step="1" value="90">
+                <div class="range-ends"><span>FACE-ON</span><span>EDGE-ON</span></div>
+              </div>
+              <div class="control-block">
+                <div class="control-heading"><label for="phaseSlider">MEAN ANOMALY</label><output id="phaseOutput">0°</output></div>
+                <input id="phaseSlider" type="range" min="0" max="360" step="1" value="0">
+              </div>
               <div class="physics-note">
                 <strong>KEPLER'S THIRD LAW</strong>
                 <div class="mini-formula">P² = a³ / (M₁ + M₂)</div>
@@ -519,7 +730,12 @@
               <div><small>ECLIPSE DEPTH</small><strong id="eclipseDepth">0.0%</strong></div>
               <div><small>GEOMETRY</small><strong id="eclipseStatus">No eclipse at this setting</strong></div>
             </div>
-            <p class="diagram-caption">When one star passes in front of the other, the combined light decreases. The dip depends on the stars' radii, brightnesses, separation and viewing angle. Use the close-binary preset above to make eclipses easier to see.</p>
+            <p class="diagram-caption">
+              When one star passes in front of the other, the combined light
+              decreases. The dip depends on the stars' radii, brightnesses,
+              separation and viewing angle. Use the close-binary preset above
+              to make eclipses easier to see.
+            </p>
           </div>
         </section>
 
@@ -527,16 +743,33 @@
           <article class="content-window">
             <div class="content-titlebar yellow-bar"><span>✎ &nbsp; The barycentre</span></div>
             <div class="window-padding">
-              <p>Two stars orbit their shared centre of mass, called the barycentre. The more massive star has the smaller orbit. Their distances from the barycentre obey:</p>
+              <p>
+                Two stars orbit their shared centre of mass, called the
+                barycentre. The more massive star has the smaller orbit.
+                Their distances from the barycentre obey:
+              </p>
               <div class="mini-formula">M₁r₁ = M₂r₂</div>
-              <p>Their orbital velocities are also different. The less massive star must travel around a larger orbit, so it generally has the larger orbital speed.</p>
+              <p>
+                Their orbital velocities are also different. The less massive
+                star must travel around a larger orbit, so it generally has
+                the larger orbital speed.
+              </p>
             </div>
           </article>
           <article class="content-window">
             <div class="content-titlebar green-bar"><span>♡ &nbsp; What radial velocity reveals</span></div>
             <div class="window-padding">
-              <p>The radial-velocity method measures the component of orbital motion directed toward or away from us. For an edge-on circular orbit, the measured velocity amplitude is largest. For a face-on orbit, the radial component approaches zero.</p>
-              <p>Combining the period and velocity amplitudes can constrain the masses. Without an independently known inclination, radial velocities generally give minimum-mass information.</p>
+              <p>
+                The radial-velocity method measures the component of orbital
+                motion directed toward or away from us. For an edge-on
+                circular orbit, the measured velocity amplitude is largest.
+                For a face-on orbit, the radial component approaches zero.
+              </p>
+              <p>
+                Combining the period and velocity amplitudes can constrain
+                the masses. Without an independently known inclination,
+                radial velocities generally give minimum-mass information.
+              </p>
             </div>
           </article>
         </section>
@@ -556,7 +789,11 @@
                 <div><label for="measuredWavelength">OBSERVED WAVELENGTH (nm)</label><input id="measuredWavelength" type="number" value="656.281" min="1" max="100000" step="0.001"></div>
               </div>
               <button class="xp-button action-button calculate-button" id="calculateVelocity" type="button">Calculate radial velocity →</button>
-              <div id="calculationResult" class="calculation-result" aria-live="polite"><small>INFERRED RADIAL VELOCITY</small><strong>Awaiting measurement</strong><span>Enter two wavelengths to calculate the shift.</span></div>
+              <div id="calculationResult" class="calculation-result" aria-live="polite">
+                <small>INFERRED RADIAL VELOCITY</small>
+                <strong>Awaiting measurement</strong>
+                <span>Enter two wavelengths to calculate the shift.</span>
+              </div>
               <div class="formula-card">
                 <small>RELATIVISTIC RADIAL DOPPLER RELATION</small>
                 <strong>β = (R² − 1) / (R² + 1), &nbsp; v = βc</strong>
@@ -583,15 +820,34 @@
             <div class="content-titlebar purple-bar"><span>✎ &nbsp; More than just motion</span></div>
             <div class="window-padding">
               <h3>Not every redshift has the same cause.</h3>
-              <p>For nearby stars, Doppler shift is usually the main motion-related effect considered when measuring radial velocity. Gravitational redshift can also affect spectral lines because light loses energy climbing out of a gravitational potential.</p>
-              <p>On much larger scales, cosmological redshift is associated with the expansion of the universe. It should not be treated as the same physical situation as the ordinary radial Doppler shift used in this stellar velocity calculator.</p>
+              <p>
+                For nearby stars, Doppler shift is usually the main motion-related
+                effect considered when measuring radial velocity. Gravitational
+                redshift can also affect spectral lines because light loses
+                energy climbing out of a gravitational potential.
+              </p>
+              <p>
+                On much larger scales, cosmological redshift is associated with
+                the expansion of the universe. It should not be treated as the
+                same physical situation as the ordinary radial Doppler shift
+                used in this stellar velocity calculator.
+              </p>
             </div>
           </article>
           <article class="content-window">
             <div class="content-titlebar yellow-bar"><span>▤ &nbsp; Sources of uncertainty</span></div>
             <div class="window-padding">
-              <p>Real spectral measurements are affected by detector noise, instrumental resolution, line blending, stellar rotation, turbulence and wavelength-calibration errors.</p>
-              <p>Astronomers often combine several spectral lines and report an uncertainty on the measured radial velocity. A calculator result should not be interpreted as more precise than the original wavelength measurements.</p>
+              <p>
+                Real spectral measurements are affected by detector noise,
+                instrumental resolution, line blending, stellar rotation,
+                turbulence and wavelength-calibration errors.
+              </p>
+              <p>
+                Astronomers often combine several spectral lines and report
+                an uncertainty on the measured radial velocity. A calculator
+                result should not be interpreted as more precise than the
+                original wavelength measurements.
+              </p>
             </div>
           </article>
         </section>
@@ -656,7 +912,8 @@
           </article>
 
           <div class="quiz-score">
-            <span>YOUR SCORE</span><strong id="quizScore">0 / 4</strong>
+            <span>YOUR SCORE</span>
+            <strong id="quizScore">0 / 4</strong>
             <button class="xp-button" id="resetQuiz" type="button">Try again</button>
           </div>
         </section>
@@ -677,361 +934,221 @@
           </div>
         </section>
 
-        <!-- REAL IMAGE ARCHIVE -->
-        <div class="section-banner" id="image-archive">
+        <div class="section-banner" id="python-lab">
           <span class="section-number">07</span>
-          <div><small>OBSERVATIONAL IMAGE ARCHIVE</small><h2>Stars, as actually observed</h2><p>Images from space telescopes and observatories, not generated star icons.</p></div>
-          <span class="banner-doodle">HST · ESO · NASA</span>
+          <div><small>CODE EXPERIMENTS</small><h2>Try it in Python</h2><p>Small astronomy programs to copy, run and mess around with.</p></div>
+          <span class="banner-doodle">λ · T · v</span>
         </div>
 
-        <section class="image-archive-intro content-window">
-          <div class="content-titlebar blue-bar"><span>▧ &nbsp; A note about astronomical images</span></div>
+        <section class="content-window python-lab">
+          <div class="content-titlebar blue-bar">
+            <span>⌨ &nbsp; Python snippet collection</span>
+            <span class="window-tag">RUN THESE YOURSELF</span>
+          </div>
           <div class="window-padding">
-            <p>
-              These are genuine astronomical observations. They are not all ordinary
-              visible-light photographs: some use ultraviolet or infrared filters,
-              and displayed colours may be assigned to wavelengths humans cannot see.
-              A telescope image is a measurement processed for analysis and display.
+            <div class="python-lab-intro">
+              <p>Each example is standalone. Try changing the values and seeing what happens.</p>
+              <div>
+                <small>INSTALL THE LIBRARIES</small><br>
+                <code class="python-install">python -m pip install numpy matplotlib</code>
+              </div>
+            </div>
+
+            <div class="python-examples">
+
+              <details class="python-example">
+                <summary><strong>01 · Planck blackbody curve</strong><span>THERMAL RADIATION</span></summary>
+                <div class="python-code-head">
+                  <span>planck_curve.py</span>
+                  <button class="python-copy" type="button" data-copy="python-planck">COPY</button>
+                </div>
+                <pre><code id="python-planck">import numpy as np
+import matplotlib.pyplot as plt
+
+h = 6.62607015e-34
+c = 299_792_458
+k = 1.380649e-23
+temperature = 5772
+
+wavelength = np.linspace(100e-9, 2000e-9, 1200)
+exponent = h * c / (wavelength * k * temperature)
+radiance = (2 * h * c**2 / wavelength**5) / np.expm1(exponent)
+radiance /= radiance.max()
+
+plt.plot(wavelength * 1e9, radiance)
+plt.xlabel("Wavelength (nm)")
+plt.ylabel("Normalised spectral radiance")
+plt.title(f"Blackbody spectrum: {temperature} K")
+plt.grid(alpha=0.25)
+plt.show()</code></pre>
+              </details>
+
+              <details class="python-example">
+                <summary><strong>02 · Wien's displacement law</strong><span>STELLAR TEMPERATURE</span></summary>
+                <div class="python-code-head">
+                  <span>wien_law.py</span>
+                  <button class="python-copy" type="button" data-copy="python-wien">COPY</button>
+                </div>
+                <pre><code id="python-wien">import numpy as np
+
+wien_constant = 2.897771955e-3
+temperatures = np.array([3000, 4500, 5772, 7500, 10000, 15000])
+
+peak_wavelengths_nm = (wien_constant / temperatures) * 1e9
+
+for temperature, peak in zip(temperatures, peak_wavelengths_nm):
+    print(f"{temperature:5.0f} K  ->  {peak:7.1f} nm")</code></pre>
+              </details>
+
+              <details class="python-example">
+                <summary><strong>03 · Relativistic Doppler shift</strong><span>RADIAL VELOCITY</span></summary>
+                <div class="python-code-head">
+                  <span>doppler_shift.py</span>
+                  <button class="python-copy" type="button" data-copy="python-doppler">COPY</button>
+                </div>
+                <pre><code id="python-doppler">import numpy as np
+
+c_km_s = 299792.458
+rest_wavelength_nm = 656.281
+velocity_km_s = 42.5  # Positive means receding
+
+beta = velocity_km_s / c_km_s
+observed_wavelength_nm = rest_wavelength_nm * np.sqrt((1 + beta) / (1 - beta))
+
+ratio = observed_wavelength_nm / rest_wavelength_nm
+recovered_beta = (ratio**2 - 1) / (ratio**2 + 1)
+recovered_velocity = recovered_beta * c_km_s
+
+print(f"Rest wavelength:     {rest_wavelength_nm:.6f} nm")
+print(f"Observed wavelength: {observed_wavelength_nm:.6f} nm")
+print(f"Recovered velocity:  {recovered_velocity:.3f} km/s")</code></pre>
+              </details>
+
+              <details class="python-example">
+                <summary><strong>04 · Binary-star orbital period</strong><span>KEPLER'S THIRD LAW</span></summary>
+                <div class="python-code-head">
+                  <span>kepler_period.py</span>
+                  <button class="python-copy" type="button" data-copy="python-kepler">COPY</button>
+                </div>
+                <pre><code id="python-kepler">import numpy as np
+
+mass_1 = 1.0       # Solar masses
+mass_2 = 0.8       # Solar masses
+semi_major_axis = 0.5  # AU: relative orbit
+
+period_years = np.sqrt(
+    semi_major_axis**3 / (mass_1 + mass_2)
+)
+
+print(f"Orbital period: {period_years:.4f} years")
+print(f"Orbital period: {period_years * 365.25:.2f} days")</code></pre>
+              </details>
+
+              <details class="python-example">
+                <summary><strong>05 · Binary radial-velocity curves</strong><span>ORBITAL MOTION</span></summary>
+                <div class="python-code-head">
+                  <span>binary_rv.py</span>
+                  <button class="python-copy" type="button" data-copy="python-binary">COPY</button>
+                </div>
+                <pre><code id="python-binary">import numpy as np
+import matplotlib.pyplot as plt
+
+mass_1 = 1.0
+mass_2 = 0.8
+separation_au = 0.5
+inclination_deg = 80
+
+period_years = np.sqrt(
+    separation_au**3 / (mass_1 + mass_2)
+)
+
+# Each star orbits the shared centre of mass.
+radius_1_au = separation_au * mass_2 / (mass_1 + mass_2)
+radius_2_au = separation_au * mass_1 / (mass_1 + mass_2)
+
+au_km = 149597870.7
+year_seconds = 365.25 * 24 * 60 * 60
+projection = np.sin(np.deg2rad(inclination_deg))
+
+phase = np.linspace(0, 2 * np.pi, 500)
+
+amplitude_1 = 2 * np.pi * radius_1_au / period_years
+amplitude_2 = 2 * np.pi * radius_2_au / period_years
+
+amplitude_1 *= au_km / year_seconds * projection
+amplitude_2 *= au_km / year_seconds * projection
+
+velocity_1 = amplitude_1 * np.sin(phase)
+velocity_2 = -amplitude_2 * np.sin(phase)
+
+plt.plot(np.rad2deg(phase), velocity_1, label="Star 1")
+plt.plot(np.rad2deg(phase), velocity_2, label="Star 2")
+plt.xlabel("Orbital phase (degrees)")
+plt.ylabel("Radial velocity (km/s)")
+plt.title("Circular binary radial velocities")
+plt.legend()
+plt.grid(alpha=0.25)
+plt.show()</code></pre>
+              </details>
+
+              <details class="python-example">
+                <summary><strong>06 · Plot an H–R diagram</strong><span>STELLAR CLASSIFICATION</span></summary>
+                <div class="python-code-head">
+                  <span>hr_diagram.py</span>
+                  <button class="python-copy" type="button" data-copy="python-hr">COPY</button>
+                </div>
+                <pre><code id="python-hr">import numpy as np
+import matplotlib.pyplot as plt
+
+names = [
+    "Rigel", "Sirius A", "Betelgeuse",
+    "Sun", "Arcturus", "Proxima Cen", "Sirius B"
+]
+
+temperature = np.array([
+    12100, 9940, 3500, 5772, 4286, 3042, 25200
+])
+
+luminosity = np.array([
+    120000, 25.4, 76000, 1.0, 170, 0.0017, 0.026
+])
+
+fig, ax = plt.subplots(figsize=(8, 6))
+ax.scatter(temperature, luminosity, s=45)
+
+for name, temp, lum in zip(names, temperature, luminosity):
+    ax.annotate(
+        name, (temp, lum),
+        xytext=(5, 5),
+        textcoords="offset points",
+        fontsize=8
+    )
+
+ax.set_xscale("log")
+ax.set_yscale("log")
+ax.invert_xaxis()
+ax.set_xlabel("Effective temperature (K)")
+ax.set_ylabel("Luminosity (L☉)")
+ax.set_title("Hertzsprung–Russell diagram")
+ax.grid(alpha=0.25, which="both")
+plt.show()</code></pre>
+              </details>
+
+            </div>
+
+            <p class="python-note">
+              The H–R diagram values are approximate examples. The binary model assumes a circular two-body orbit.
+              The blackbody example plots normalised spectral radiance, not total stellar luminosity.
             </p>
           </div>
         </section>
 
-        <section class="image-grid" aria-label="Real astronomical images">
-          <article class="content-window photo-card">
-            <div class="content-titlebar pink-bar"><span>01 · BETELGEUSE</span><span class="window-tag">HUBBLE / UV</span></div>
-            <figure class="photo-figure">
-              <img class="photo-image betelgeuse-image"
-                src="https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/1996/12/STScI-01EVTASFNAT35WSB0DW9XR49ZX.jpg?fit=clip&h=2000&w=2000"
-                alt="Hubble ultraviolet observation of the red supergiant Betelgeuse" loading="lazy">
-              <figcaption>
-                <strong>Betelgeuse's ultraviolet atmosphere</strong>
-                <span>Hubble's 1995 ultraviolet observation resolved the extended atmosphere and a bright region on the star.</span>
-                <small>Credit: Andrea Dupree / Ronald Gilliland / STScI / NASA / ESA.</small>
-                <a href="https://science.nasa.gov/asset/hubble/hubble-space-telescope-captures-first-direct-image-of-a-star/" target="_blank" rel="noopener noreferrer">NASA image record ↗</a>
-              </figcaption>
-            </figure>
-          </article>
-
-          <article class="content-window photo-card">
-            <div class="content-titlebar blue-bar"><span>02 · THE PLEIADES</span><span class="window-tag">CASSINI</span></div>
-            <figure class="photo-figure">
-              <img class="photo-image"
-                src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia08/pia08260/PIA08260.jpg?fit=clip&h=559&w=687"
-                alt="Cassini image of the Pleiades open star cluster" loading="lazy">
-              <figcaption>
-                <strong>The Seven Sisters</strong>
-                <span>A Cassini wide-angle camera view assembled from 49 clear-filter frames of the Pleiades.</span>
-                <small>Credit: NASA / JPL / Space Science Institute.</small>
-                <a href="https://science.nasa.gov/resource/the-seven-sisters/" target="_blank" rel="noopener noreferrer">NASA image record ↗</a>
-              </figcaption>
-            </figure>
-          </article>
-
-          <article class="content-window photo-card">
-            <div class="content-titlebar purple-bar"><span>03 · MEROPE</span><span class="window-tag">HUBBLE</span></div>
-            <figure class="photo-figure">
-              <img class="photo-image"
-                src="https://science.nasa.gov/wp-content/uploads/2023/04/interstellar_cloud_in_pleiades-jpg.webp"
-                alt="Hubble view of dust in the Merope reflection nebula in the Pleiades" loading="lazy">
-              <figcaption>
-                <strong>The Merope reflection nebula</strong>
-                <span>Dust scatters light from the nearby star Merope, producing a reflection nebula.</span>
-                <small>Credit: NASA / ESA / Hubble Heritage Team (STScI/AURA).</small>
-                <a href="https://science.nasa.gov/image-detail/interstellar_cloud_in_pleiades/" target="_blank" rel="noopener noreferrer">NASA image record ↗</a>
-              </figcaption>
-            </figure>
-          </article>
-
-          <article class="content-window photo-card">
-            <div class="content-titlebar yellow-bar"><span>04 · BETELGEUSE B CANDIDATE</span><span class="window-tag">ESO / VLT</span></div>
-            <figure class="photo-figure">
-              <img class="photo-image"
-                src="https://cdn.eso.org/images/large/eso2611b.jpg"
-                alt="ESO Very Large Telescope image associated with the Betelgeuse companion candidate observations" loading="lazy">
-              <figcaption>
-                <strong>A possible companion to Betelgeuse</strong>
-                <span>ESO's VLT observations show a source consistent with a companion candidate. The primary star is removed in the relevant view to reveal the faint source.</span>
-                <small>Credit: ESO / M. Montargès et al.</small>
-                <a href="https://www.hq.eso.org/public/images/eso2611a/" target="_blank" rel="noopener noreferrer">ESO image record ↗</a>
-              </figcaption>
-            </figure>
-          </article>
-        </section>
-
-        <div class="image-note">
-          <strong>Don't confuse image colour with the star's literal appearance.</strong>
-          <span>Ultraviolet, infrared, X-ray and narrow-band images are often mapped into visible colours. The image caption and instrument/filter information are part of the science.</span>
-        </div>
-
-        <!-- PYTHON LAB -->
-        <div class="section-banner" id="python-lab">
-          <span class="section-number">08</span>
-          <div><small>COMPUTATIONAL ASTROPHYSICS</small><h2>Python experiment notebook</h2><p>Copy a snippet into Jupyter, Colab or a local Python environment and run it.</p></div>
-          <span class="banner-doodle">import numpy</span>
-        </div>
-
-        <section class="content-window python-intro">
-          <div class="content-titlebar green-bar"><span>⌘ &nbsp; Run these yourself</span><span class="window-tag">PYTHON 3</span></div>
-          <div class="window-padding">
-            <p>These are standalone experiments rather than an embedded interpreter. Each snippet uses NumPy and Matplotlib.</p>
-            <div class="python-setup">
-              <span>Install dependencies</span>
-              <code>python -m pip install numpy matplotlib</code>
-            </div>
-            <p class="fine-print">In Google Colab, NumPy and Matplotlib are usually available already.</p>
-          </div>
-        </section>
-
-        <section class="python-grid">
-
-          <article class="content-window python-card">
-            <div class="content-titlebar blue-bar"><span>01 · PLANCK'S LAW</span><span class="window-tag">BLACKBODY SPECTRA</span></div>
-            <div class="window-padding">
-              <h3>Plot blackbody curves</h3>
-              <p>Compare spectral radiance as a function of wavelength for several effective temperatures.</p>
-              <div class="code-window">
-                <div class="code-titlebar"><span>blackbody.py</span><button class="copy-code" type="button">COPY CODE</button></div>
-                <pre class="python-code"><code>import numpy as np
-import matplotlib.pyplot as plt
-
-h = 6.62607015e-34
-c = 299792458
-k = 1.380649e-23
-
-wavelength = np.linspace(100e-9, 3000e-9, 1200)
-
-def planck(lam, T):
-    x = h * c / (lam * k * T)
-    return (2 * h * c**2 / lam**5) / np.expm1(x)
-
-for T in (3500, 5772, 8000):
-    B = planck(wavelength, T)
-    plt.plot(wavelength * 1e9, B / B.max(), label=f"{T} K")
-
-plt.xlabel("Wavelength (nm)")
-plt.ylabel("Normalised spectral radiance")
-plt.title("Blackbody spectra")
-plt.legend()
-plt.grid(alpha=0.25)
-plt.show()</code></pre>
-              </div>
-            </div>
-          </article>
-
-          <article class="content-window python-card">
-            <div class="content-titlebar pink-bar"><span>02 · WIEN'S LAW</span><span class="window-tag">PEAK WAVELENGTH</span></div>
-            <div class="window-padding">
-              <h3>Calculate the blackbody peak</h3>
-              <p>Use Wien's displacement law to calculate the wavelength of maximum spectral radiance.</p>
-              <div class="code-window">
-                <div class="code-titlebar"><span>wien_law.py</span><button class="copy-code" type="button">COPY CODE</button></div>
-                <pre class="python-code"><code>import numpy as np
-import matplotlib.pyplot as plt
-
-b = 2.897771955e-3  # m K
-temperatures = np.array([3000, 4000, 5772, 8000, 12000])
-peak_nm = b / temperatures * 1e9
-
-for T, peak in zip(temperatures, peak_nm):
-    print(f"{T:5.0f} K -> {peak:7.2f} nm")
-
-plt.plot(temperatures, peak_nm, "o-")
-plt.xlabel("Temperature (K)")
-plt.ylabel("Peak wavelength (nm)")
-plt.title("Wien's displacement law")
-plt.grid(alpha=0.3)
-plt.show()</code></pre>
-              </div>
-            </div>
-          </article>
-
-          <article class="content-window python-card">
-            <div class="content-titlebar purple-bar"><span>03 · DOPPLER SHIFT</span><span class="window-tag">RELATIVISTIC</span></div>
-            <div class="window-padding">
-              <h3>Shift the H-alpha line</h3>
-              <p>Calculate the relativistic wavelength shift for a chosen radial velocity. Positive velocity means recession.</p>
-              <div class="code-window">
-                <div class="code-titlebar"><span>doppler_shift.py</span><button class="copy-code" type="button">COPY CODE</button></div>
-                <pre class="python-code"><code>import numpy as np
-import matplotlib.pyplot as plt
-
-c = 299792.458       # km/s
-rest_nm = 656.281    # H-alpha, approximate air wavelength
-velocity = 300.0     # km/s; positive = receding
-
-beta = velocity / c
-observed_nm = rest_nm * np.sqrt((1 + beta) / (1 - beta))
-z = observed_nm / rest_nm - 1
-
-print(f"Rest wavelength:     {rest_nm:.3f} nm")
-print(f"Observed wavelength: {observed_nm:.3f} nm")
-print(f"Redshift z:          {z:.8f}")
-
-velocities = np.linspace(-0.02 * c, 0.02 * c, 500)
-beta = velocities / c
-shifted = rest_nm * np.sqrt((1 + beta) / (1 - beta))
-
-plt.plot(velocities, shifted)
-plt.axhline(rest_nm, linestyle="--", color="grey")
-plt.xlabel("Radial velocity (km/s)")
-plt.ylabel("Observed wavelength (nm)")
-plt.title("Relativistic Doppler shift")
-plt.grid(alpha=0.3)
-plt.show()</code></pre>
-              </div>
-            </div>
-          </article>
-
-          <article class="content-window python-card">
-            <div class="content-titlebar yellow-bar"><span>04 · KEPLERIAN ORBIT</span><span class="window-tag">TWO-BODY SYSTEM</span></div>
-            <div class="window-padding">
-              <h3>Plot a binary orbit</h3>
-              <p>Solve Kepler's equation and plot both component orbits around the barycentre.</p>
-              <div class="code-window">
-                <div class="code-titlebar"><span>binary_orbit.py</span><button class="copy-code" type="button">COPY CODE</button></div>
-                <pre class="python-code"><code>import numpy as np
-import matplotlib.pyplot as plt
-
-m1, m2 = 1.0, 0.8   # solar masses
-a, e = 1.0, 0.35    # relative semi-major axis (AU), eccentricity
-M = np.linspace(0, 2*np.pi, 700)
-
-E = M.copy()
-for _ in range(12):
-    E -= (E - e*np.sin(E) - M) / (1 - e*np.cos(E))
-
-x_rel = a * (np.cos(E) - e)
-y_rel = a * np.sqrt(1 - e**2) * np.sin(E)
-
-x1 = -(m2 / (m1 + m2)) * x_rel
-y1 = -(m2 / (m1 + m2)) * y_rel
-x2 =  (m1 / (m1 + m2)) * x_rel
-y2 =  (m1 / (m1 + m2)) * y_rel
-
-plt.plot(x1, y1, label="Star 1")
-plt.plot(x2, y2, label="Star 2")
-plt.scatter([0], [0], marker="+", label="Barycentre")
-plt.axis("equal")
-plt.xlabel("x (AU)")
-plt.ylabel("y (AU)")
-plt.title("Keplerian binary-star orbit")
-plt.legend()
-plt.grid(alpha=0.3)
-plt.show()
-
-period_years = np.sqrt(a**3 / (m1 + m2))
-print(f"Orbital period: {period_years:.3f} years")</code></pre>
-              </div>
-            </div>
-          </article>
-
-          <article class="content-window python-card">
-            <div class="content-titlebar green-bar"><span>05 · RADIAL VELOCITY</span><span class="window-tag">SPECTROSCOPIC BINARY</span></div>
-            <div class="window-padding">
-              <h3>Model binary radial velocities</h3>
-              <p>Compute idealised radial-velocity curves for an eccentric binary with a selected inclination.</p>
-              <div class="code-window">
-                <div class="code-titlebar"><span>radial_velocity.py</span><button class="copy-code" type="button">COPY CODE</button></div>
-                <pre class="python-code"><code>import numpy as np
-import matplotlib.pyplot as plt
-
-G = 6.67430e-11
-M_sun = 1.98847e30
-day = 86400
-P = 20 * day
-m1, m2 = 1.0 * M_sun, 0.8 * M_sun
-e = 0.25
-inc = np.deg2rad(75)
-omega = np.deg2rad(35)
-
-a = (G * (m1 + m2) * P**2 / (4*np.pi**2))**(1/3)
-n = 2*np.pi / P
-M = np.linspace(0, 2*np.pi, 700)
-
-E = M.copy()
-for _ in range(15):
-    E -= (E - e*np.sin(E) - M) / (1 - e*np.cos(E))
-
-nu = 2*np.arctan2(
-    np.sqrt(1+e)*np.sin(E/2),
-    np.sqrt(1-e)*np.cos(E/2)
-)
-
-factor1 = -m2 / (m1 + m2)
-factor2 = m1 / (m1 + m2)
-K1 = n*a*m2 / ((m1+m2)*np.sqrt(1-e**2)) * np.sin(inc)
-K2 = n*a*m1 / ((m1+m2)*np.sqrt(1-e**2)) * np.sin(inc)
-
-shape = np.cos(nu + omega) + e*np.cos(omega)
-v1 = -K1 * shape / 1000
-v2 =  K2 * shape / 1000
-
-plt.plot(M, v1, label="Star 1")
-plt.plot(M, v2, label="Star 2")
-plt.xlabel("Mean anomaly (rad)")
-plt.ylabel("Radial velocity (km/s)")
-plt.title("Binary radial-velocity curves")
-plt.legend()
-plt.grid(alpha=0.3)
-plt.show()</code></pre>
-              </div>
-            </div>
-          </article>
-
-          <article class="content-window python-card">
-            <div class="content-titlebar blue-bar"><span>06 · H–R DIAGRAM</span><span class="window-tag">STELLAR CLASSIFICATION</span></div>
-            <div class="window-padding">
-              <h3>Plot a small H–R diagram</h3>
-              <p>Use approximate reference values to see the main sequence, giants and white dwarfs on logarithmic axes.</p>
-              <div class="code-window">
-                <div class="code-titlebar"><span>hr_diagram.py</span><button class="copy-code" type="button">COPY CODE</button></div>
-                <pre class="python-code"><code>import matplotlib.pyplot as plt
-
-stars = [
-    ("Sirius A", 9940, 25.4, "main"),
-    ("Vega", 9602, 40.0, "main"),
-    ("Sun", 5772, 1.0, "main"),
-    ("Arcturus", 4286, 170.0, "giant"),
-    ("Proxima Cen", 3042, 0.0017, "main"),
-    ("Sirius B", 25200, 0.026, "white"),
-]
-
-styles = {
-    "main": "o",
-    "giant": "^",
-    "white": "s"
-}
-
-for name, temp, lum, group in stars:
-    plt.scatter(temp, lum, marker=styles[group], label=name)
-    plt.annotate(name, (temp, lum), xytext=(5, 5),
-                 textcoords="offset points", fontsize=8)
-
-plt.xscale("log")
-plt.yscale("log")
-plt.gca().invert_xaxis()
-plt.xlabel("Effective temperature (K)  ·  hotter ←")
-plt.ylabel("Luminosity (solar units)")
-plt.title("Hertzsprung–Russell diagram")
-plt.legend(fontsize=8)
-plt.grid(alpha=0.25, which="both")
-plt.show()</code></pre>
-              </div>
-            </div>
-          </article>
-
-        </section>
-
-        <div class="python-footer-note">
-          The sample H–R values are approximate educational reference values. They are not a homogeneous precision catalogue, and the binary examples are mathematical models rather than observed systems.
-        </div>
-
         <section class="references">
           <h2>Further reading</h2>
           <p>These are useful places to check the underlying astronomy and atomic data.</p>
-          <a href="https://www.nist.gov/pml/atomic-spectra-database" target="_blank" rel="noopener noreferrer">NIST Atomic Spectra Database ↗</a>
-          <a href="https://openstax.org/books/astronomy/pages/18-4-the-h-r-diagram" target="_blank" rel="noopener noreferrer">OpenStax Astronomy: The H–R Diagram ↗</a>
-          <a href="https://astro.unl.edu/naap/hr/hr_background3.html" target="_blank" rel="noopener noreferrer">University of Nebraska–Lincoln: H–R Diagram ↗</a>
+          <a href="https://www.nist.gov/pml/atomic-spectra-database" target="_blank" rel="noreferrer">NIST Atomic Spectra Database ↗</a>
+          <a href="https://openstax.org/books/astronomy/pages/18-4-the-h-r-diagram" target="_blank" rel="noreferrer">OpenStax Astronomy: The H–R Diagram ↗</a>
+          <a href="https://astro.unl.edu/naap/hr/hr_background3.html" target="_blank" rel="noreferrer">University of Nebraska–Lincoln: H–R Diagram ↗</a>
         </section>
 
         <footer class="page-footer">
@@ -1048,5 +1165,58 @@ plt.show()</code></pre>
       <div class="taskbar-clock">STUDY NOTES</div>
     </div>
   </div>
+
+  <script>
+    // Show the real solar image only when the selected object is the Sun.
+    const selectedStarName = document.getElementById("hrStarName");
+    const selectedStarGlyph = document.getElementById("starGlyph");
+
+    function updateSelectedStarImage() {
+      const isSun = selectedStarName.textContent.trim() === "The Sun";
+
+      selectedStarGlyph.replaceChildren();
+      selectedStarGlyph.classList.toggle("star-glyph-photo", isSun);
+
+      if (isSun) {
+        const image = document.createElement("img");
+        image.src = "assets/1000010562.png";
+        image.alt = "The Sun in a processed solar image";
+        selectedStarGlyph.appendChild(image);
+      } else {
+        selectedStarGlyph.textContent = "✦";
+      }
+    }
+
+    const starNameObserver = new MutationObserver(updateSelectedStarImage);
+    starNameObserver.observe(selectedStarName, {
+      childList: true,
+      characterData: true,
+      subtree: true
+    });
+    updateSelectedStarImage();
+
+    // Copy the selected Python example.
+    document.addEventListener("click", async (event) => {
+      const button = event.target.closest(".python-copy");
+      if (!button) return;
+
+      const code = document.getElementById(button.dataset.copy);
+      if (!code) return;
+
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        button.textContent = "COPIED";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+
+        button.textContent = "SELECTED — COPY";
+      }
+    });
+  </script>
 </body>
 </html>

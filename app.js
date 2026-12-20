@@ -9,7 +9,8 @@ const $ = (id) => document.getElementById(id);
 const PHOTO_URLS = {
   betelgeuse: "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/1996/12/STScI-01EVTASFNAT35WSB0DW9XR49ZX.jpg?fit=clip&h=2000&w=2000",
   pleiades: "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia08/pia08260/PIA08260.jpg?fit=clip&h=559&w=687",
-  sun: "https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0171.jpg"
+  sun: "https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0171.jpg",
+  realStar: "assets/1000010562.png"
 };
 
 const photoTextures = {};
@@ -460,35 +461,29 @@ function updateWaveReadouts() {
 }
 
 function drawPhotoDisc(ctx, image, x, y, radius, colour = "#f4cc95") {
+  if (!image?.complete || !image.naturalWidth) return;
+
   ctx.save();
   ctx.beginPath();
   ctx.arc(x, y, radius, 0, Math.PI * 2);
   ctx.clip();
 
-  if (image && image.complete && image.naturalWidth > 0) {
-    const side = Math.min(image.naturalWidth, image.naturalHeight);
-    const sx = (image.naturalWidth - side) / 2;
-    const sy = (image.naturalHeight - side) / 2;
-    ctx.drawImage(image, sx, sy, side, side, x - radius, y - radius, radius * 2, radius * 2);
-  } else {
-    const glow = ctx.createRadialGradient(x - radius * .25, y - radius * .3, 1, x, y, radius);
-    glow.addColorStop(0, "#fff7cf");
-    glow.addColorStop(.35, colour);
-    glow.addColorStop(1, "#4d638d");
-    ctx.fillStyle = glow;
-    ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
-  }
+  const side = Math.min(image.naturalWidth, image.naturalHeight);
+  const sx = (image.naturalWidth - side) / 2;
+  const sy = (image.naturalHeight - side) / 2;
 
+  ctx.drawImage(image, sx, sy, side, side, x - radius, y - radius, radius * 2, radius * 2);
   ctx.restore();
+
   ctx.beginPath();
   ctx.arc(x, y, radius + 2, 0, Math.PI * 2);
-  ctx.strokeStyle = "rgba(255,245,220,.82)";
+  ctx.strokeStyle = colour;
   ctx.lineWidth = 1;
   ctx.stroke();
 }
 
 function drawWaveStar(ctx, x, y) {
-  drawPhotoDisc(ctx, photoTextures.betelgeuse, x, y, 17, "#e99c73");
+  drawPhotoDisc(ctx, photoTextures.realStar, x, y, 17, "#e99c73");
 }
 
 function drawWavefronts() {
@@ -660,10 +655,7 @@ function drawHRDiagram() {
       STAR_COLOURS[classLetter];
     const selected = selectedHRStar && star.name === selectedHRStar.name;
 
-    /* These circles are chart data markers, not illustrative star artwork. */
-    ctx.beginPath(); ctx.arc(point.x, point.y, selected ? 6.5 : 4, 0, Math.PI * 2);
-    ctx.fillStyle = colour; ctx.shadowColor = colour; ctx.shadowBlur = selected ? 13 : 5;
-    ctx.fill(); ctx.shadowBlur = 0;
+    drawPhotoDisc(ctx, photoTextures.realStar, point.x, point.y, selected ? 8 : 5.5, colour);
 
     if (selected) {
       ctx.beginPath(); ctx.arc(point.x, point.y, 10, 0, Math.PI * 2);
@@ -918,8 +910,9 @@ function drawBinary() {
 
   const radius1 = 6 + Math.min(params.m1, 5) * 1.2;
   const radius2 = 6 + Math.min(params.m2, 5) * 1.2;
-  drawBinaryStar(ctx, x1, y1, radius1, "#56d9df", photoTextures.betelgeuse);
-  drawBinaryStar(ctx, x2, y2, radius2, "#f08cba", photoTextures.pleiades);
+
+  drawBinaryStar(ctx, x1, y1, radius1, "#56d9df", photoTextures.realStar);
+  drawBinaryStar(ctx, x2, y2, radius2, "#f08cba", photoTextures.realStar);
 
   ctx.fillStyle = "#c8d5e6"; ctx.font = "9px monospace"; ctx.textAlign = "left";
   ctx.fillText(`STAR 1 · ${params.m1.toFixed(2)} M☉`, 12, 17);
@@ -1103,10 +1096,11 @@ function drawEclipse() {
   const star2 = { x: x2, y: y2, r: visualR2, colour: "#ef8fbe", name: "2", z: state.relativeY };
 
   for (const star of [star1, star2].sort((a, b) => a.z - b.z)) {
-    ctx.beginPath(); ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
-    ctx.fillStyle = star.colour; ctx.shadowColor = star.colour; ctx.shadowBlur = 12; ctx.fill(); ctx.shadowBlur = 0;
-    ctx.fillStyle = "#111a31"; ctx.font = "9px monospace"; ctx.textAlign = "center";
-    ctx.fillText(star.name, star.x, star.y + 3);
+  drawPhotoDisc(ctx, photoTextures.realStar, star.x, star.y, star.r, star.colour);
+  ctx.fillStyle = "#111a31";
+  ctx.font = "9px monospace";
+  ctx.textAlign = "center";
+  ctx.fillText(star.name, star.x, star.y + 3);
   }
 
   ctx.fillStyle = "#aebbd0"; ctx.textAlign = "center"; ctx.font = "8px monospace";
