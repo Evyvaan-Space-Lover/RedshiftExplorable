@@ -176,8 +176,8 @@
 
     <div class="desktop-note note-sticky">
       <span class="note-tape"></span>L
-      <strong>Look at the axes!</strong>
-      <span>Especially on the H–R diagram. Temperature runs backwards.</span>
+      <strong>SECRET NOT OOOHHH</strong>
+      <span>i like wearing skirts and being called pretty. i just want my emo goth mommy to call me a good cute pretty boi</span>
       <span class="note-doodle">♡</span>
     </div>
 
@@ -189,10 +189,25 @@
 
     <main class="browser-window">
       <header class="window-titlebar">
-        <div class="window-controls" aria-hidden="true">
-          <span>_</span><span>□</span><span class="close-control">×</span>
-        </div>
-      </header>
+  <div class="window-title">
+    <span class="app-gem">✿</span>
+    <span>blep</span>
+  </div>
+  <div class="window-controls">
+    <button id="windowMinimize" type="button">_</button>
+    <button id="windowMaximize" type="button">□</button>
+    <button id="windowClose" class="close-control" type="button">×</button>
+  </div>
+</header>
+
+<section id="windowClosedScreen" class="window-closed-screen" hidden>
+  <div class="closed-computer-icon">✿</div>
+  <h2>Window closed</h2>
+  <p>The study terminal is still here. Reopen it to continue.</p>
+  <button id="windowReopen" class="xp-button hero-button" type="button">
+    Reopen study terminal
+  </button>
+</section>
 
       <nav class="browser-menu" aria-label="Page navigation">
         <a href="#overview">Overview</a>
@@ -205,12 +220,15 @@
       </nav>
 
       <div class="browser-toolbar">
-        <span class="toolbar-icon" aria-hidden="true">←</span>
-        <span class="toolbar-icon" aria-hidden="true">→</span>
-        <span class="toolbar-icon" aria-hidden="true">↻</span>
-        <span class="toolbar-icon" aria-hidden="true">⌂</span>
-        <div class="address-bar"><span>✿</span> Light coming from a star is SO COOL</div>
-        <span class="toolbar-go">GO</span>
+  <button class="toolbar-icon" id="browserBack" type="button" aria-label="Back">←</button>
+  <button class="toolbar-icon" id="browserForward" type="button" aria-label="Forward">→</button>
+  <button class="toolbar-icon" id="browserReload" type="button" aria-label="Reload">↻</button>
+  <button class="toolbar-icon" id="browserHome" type="button" aria-label="Home">⌂</button>
+  <label class="address-bar">
+    <span>✿</span>
+    <input id="browserAddress" type="text" value="#overview" aria-label="Page address">
+  </label>
+  <button class="toolbar-go" id="browserGo" type="button">GO</button>
       </div>
 
       <div class="browser-content">

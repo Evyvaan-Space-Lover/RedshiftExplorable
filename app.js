@@ -676,9 +676,6 @@ function updateHRInspector(star) {
   if (!star) return;
   selectedHRStar = star;
   const classLetter = getTemperatureClass(star.temp).letter;
-  const photo = HR_STAR_PHOTOS[star.name];
-  const photoElement = $("hrStarPhoto");
-  const photoCredit = $("hrPhotoCredit");
 
   $("hrStarName").textContent = star.name;
   $("hrStarClass").textContent = `${star.spectral} · ${star.region.toUpperCase()}`;
@@ -687,16 +684,6 @@ function updateHRInspector(star) {
   $("hrStarType").textContent = star.type;
   $("hrStarRegion").textContent = star.region;
   $("hrStarDescription").textContent = star.description;
-
-  if (photo) {
-    photoElement.src = photo.src;
-    photoElement.alt = photo.alt;
-    photoElement.style.display = "block";
-    photoCredit.textContent = photo.credit;
-  } else {
-    photoElement.style.display = "none";
-    photoCredit.textContent = "No directly resolved image is shown for this object here. See the image archive for real telescope observations.";
-  }
 
   drawHRDiagram();
 }
@@ -1316,6 +1303,81 @@ document.addEventListener("click", async (event) => {
 /* EVENT SETUP */
 
 function setupEvents() {
+    const browserWindow = document.querySelector(".browser-window");
+  const address = $("browserAddress");
+
+  const updateAddress = () => {
+    address.value = location.hash || "#overview";
+  };
+
+  const goToAddress = () => {
+    let destination = address.value.trim();
+    if (!destination) return;
+
+    if (destination.startsWith("#")) {
+      const target = document.querySelector(destination);
+      if (target) {
+        location.hash = destination;
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+      return;
+    }
+
+    if (/^https?:\/\//i.test(destination)) {
+      window.open(destination, "_blank", "noopener,noreferrer");
+      return;
+    }
+
+    destination = destination.replace(/^\/+/, "");
+    const target = document.getElementById(destination);
+
+    if (target) {
+      location.hash = destination;
+      target.scrollIntoView({ behavior: "smooth" });
+    } else {
+      address.value = "Unknown page — use #section-id";
+    }
+  };
+
+  $("browserBack").addEventListener("click", () => history.back());
+  $("browserForward").addEventListener("click", () => history.forward());
+  $("browserReload").addEventListener("click", () => location.reload());
+
+  $("browserHome").addEventListener("click", () => {
+    location.hash = "#overview";
+    $("overview").scrollIntoView({ behavior: "smooth" });
+  });
+
+  $("browserGo").addEventListener("click", goToAddress);
+
+  address.addEventListener("keydown", event => {
+    if (event.key === "Enter") goToAddress();
+  });
+
+  window.addEventListener("hashchange", updateAddress);
+  updateAddress();
+
+  $("windowMinimize").addEventListener("click", () => {
+    browserWindow.classList.toggle("is-minimized");
+  });
+
+  $("windowMaximize").addEventListener("click", () => {
+    browserWindow.classList.toggle("is-maximized");
+  });
+
+  const reopen = () => {
+    browserWindow.classList.remove("is-minimized", "is-closed");
+    $("windowClosedScreen").hidden = true;
+  };
+
+  $("windowClose").addEventListener("click", () => {
+    browserWindow.classList.remove("is-minimized", "is-maximized");
+    browserWindow.classList.add("is-closed");
+    $("windowClosedScreen").hidden = false;
+  });
+
+  $("windowReopen").addEventListener("click", reopen);
+  $("taskbarRestore").addEventListener("click", reopen);
   ["temperatureSlider", "velocitySlider", "lineSelect", "lineFamily"].forEach((id) => {
     $(id).addEventListener("input", () => {
       updateSpectrumReadouts();

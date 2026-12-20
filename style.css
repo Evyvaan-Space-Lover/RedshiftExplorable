@@ -341,3 +341,99 @@ select,.measurement-fields input{width:100%;min-height:34px;padding:6px 8px;colo
   .python-code{font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* browser controls */
+.window-controls button {
+  width:22px;
+  height:21px;
+  padding:0;
+  display:grid;
+  place-items:center;
+  color:white;
+  background:linear-gradient(#fff,#c4e0f5 46%,#6ea5d3 52%,#92c4eb);
+  border:1px solid #e8f6ff;
+  border-radius:3px;
+  font:700 13px var(--sans);
+  cursor:pointer;
+}
+
+.window-controls .close-control {
+  background:linear-gradient(#ffc3cb,#eb6d8f 50%,#d7446b);
+  border-color:#ffe1e7;
+  font-size:16px;
+}
+
+.address-bar input {
+  width:100%;
+  min-width:0;
+  padding:0;
+  border:0;
+  outline:0;
+  color:#65798d;
+  background:transparent;
+  font:10px var(--sans);
+}
+
+.toolbar-icon,.toolbar-go {cursor:pointer}
+.toolbar-icon:active,.toolbar-go:active {transform:translateY(1px)}
+
+.browser-window.is-minimized .browser-menu,
+.browser-window.is-minimized .browser-toolbar,
+.browser-window.is-minimized .browser-content {
+  display:none;
+}
+
+.browser-window.is-minimized {
+  width:min(520px,calc(100% - 20px));
+  margin:18px auto 0;
+}
+
+.browser-window.is-maximized {
+  position:fixed;
+  inset:8px 8px 49px;
+  width:auto;
+  height:auto;
+  margin:0;
+  z-index:40;
+  overflow:auto;
+}
+
+.browser-window.is-closed .window-titlebar,
+.browser-window.is-closed .browser-menu,
+.browser-window.is-closed .browser-toolbar,
+.browser-window.is-closed .browser-content {
+  display:none;
+}
+
+.window-closed-screen {
+  min-height:300px;
+  padding:35px 20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:linear-gradient(145deg,#edf6ff,#f9eaf4);
+}
+
+.window-closed-screen[hidden] {
+  display:none!important;
+}
+
+.closed-computer-icon {
+  width:58px;
+  height:58px;
+  display:grid;
+  place-items:center;
+  color:white;
+  background:linear-gradient(145deg,#8bc9ef,#d88ab9);
+  border:3px solid white;
+  border-radius:13px;
+  font-size:28px;
+}
+
+@media(max-width:570px) {
+  .address-bar input {font-size:8px}
+  .window-controls button {width:20px;height:20px}
+  .browser-window.is-maximized {inset:3px 3px 45px}
+}
