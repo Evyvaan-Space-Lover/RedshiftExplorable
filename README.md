@@ -87,46 +87,43 @@ Some of the main relationships used throughout the project:
 
 The spectral radiance of a blackbody:
 
-\[
-B_\lambda(T)=
-\frac{2hc^2}{\lambda^5}
-\frac{1}{e^{hc/(\lambda k_BT)}-1}
-\]
+$$
+B_\lambda(T) = \frac{2hc^2}{\lambda^5} \frac{1}{e^{hc/(\lambda k_B T)} - 1}
+$$
 
 ### Wien's displacement law
 
-\[
-\lambda_{\max}=\frac{b}{T}
-\]
+$$
+\lambda_{\max} = \frac{b}{T}
+$$
 
 Hotter blackbodies peak at shorter wavelengths.
 
 ### Redshift
 
-\[
-z=\frac{\lambda_{\text{observed}}-\lambda_{\text{rest}}}
-{\lambda_{\text{rest}}}
-\]
+$$
+z = \frac{\lambda_{\text{observed}} - \lambda_{\text{rest}}}{\lambda_{\text{rest}}}
+$$
 
 A positive redshift means the observed wavelength is longer than the rest wavelength.
 
 For radial motion in special relativity:
 
-\[
-1+z=\sqrt{\frac{1+\beta}{1-\beta}}
-\]
+$$
+1 + z = \sqrt{\frac{1 + \beta}{1 - \beta}}
+$$
 
-where \(\beta=v/c\), with positive velocity defined as recession.
+where $\beta = v/c$, with positive velocity defined as recession.
 
 ### Binary-star orbits
 
 The orbital calculations use Keplerian motion, including:
 
-\[
-M=E-e\sin E
-\]
+$$
+M = E - e\sin E
+$$
 
-where \(M\) is mean anomaly, \(E\) is eccentric anomaly, and \(e\) is orbital eccentricity.
+where $M$ is mean anomaly, $E$ is eccentric anomaly, and $e$ is orbital eccentricity.
 
 The eclipsing-binary visualisation uses an approximate stellar-disc overlap model to represent changes in observed flux.
 
